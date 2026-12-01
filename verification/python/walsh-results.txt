@@ -1,0 +1,8 @@
+1 1 modular candidate pairs 0 exact hits 0
+2 2 modular candidate pairs 0 exact hits 0
+3 4 modular candidate pairs 0 exact hits 0
+4 11 modular candidate pairs 0 exact hits 0
+5 34 modular candidate pairs 0 exact hits 0
+6 156 modular candidate pairs 0 exact hits 0
+7 1044 modular candidate pairs 0 exact hits 0
+8 12346 modular candidate pairs 0 exact hits 0

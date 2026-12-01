@@ -1,0 +1,16 @@
+# Reproduction rerun log — 2026-12-01
+
+Run from the uploaded source archives in the current Python environment.
+
+- `verify_iqp(1).py`: exit 0. Explicit 11-vertex tree pair, boundary-count table, Ising cut counts, polynomial signatures; tree scan n=2..11; connected graph atlas n=1..7; unicyclic scan n=3..10.
+- `iqp-analytic-proof(1).zip` -> `verify_structure.py`: exit 0. General rooted parity switch identity; analytic formula vs independent enumeration of 512 representatives per graph; nonisomorphism; exact t=2 check on all 1,253 NetworkX atlas graphs.
+- `iqp-minimal-counterexample-audit(1).zip` -> `verify10.py`: exit 0. Nonisomorphic 10-vertex pair and exact polynomial signatures equal.
+- `iqp-minimal-counterexample-audit(1).zip` -> `independent10.py`: exit 0. Two independent coefficient methods and five exact Gaussian-integer evaluations.
+- `iqp-exact-audit(1).zip` -> `exact_graph8.py`: exit 0. 11,117 connected 8-vertex graphs; zero collision pairs.
+- `iqp-exact-audit(1).zip` -> `walsh_audit.py`: exit 0. Orders 1..8; zero modular candidate collision pairs.
+
+The Python process emitted a spreadsheet-runtime warmup warning to stderr in this environment; all listed scripts returned exit code 0 and printed their expected PASS/results.
+
+Not rerun in this session:
+- full C++ generation/filtering of all n=9 and n=10 graphs. Their evidence remains the archived logs, code, and SHA-256 manifest; do not describe this session as having repeated the full exhaustive search.
+- Lean compilation of the new v3 cycle-space modules. They remain pending local Lean 4.36.0 build.

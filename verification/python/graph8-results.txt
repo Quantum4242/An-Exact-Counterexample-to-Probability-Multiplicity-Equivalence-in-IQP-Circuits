@@ -1,0 +1,1 @@
+connected n=8 11117 collision pairs 0

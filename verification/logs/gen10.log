@@ -1,0 +1,13 @@
+parents=20000 classes=779246 trials=1140403
+parents=40000 classes=1454388 trials=2182424
+parents=60000 classes=2005641 trials=3093670
+parents=80000 classes=2565355 trials=4159990
+parents=100000 classes=3106424 trials=5077663
+parents=120000 classes=3586834 trials=6075037
+parents=140000 classes=4061356 trials=6967170
+parents=160000 classes=4464724 trials=7899042
+parents=180000 classes=4855326 trials=8750304
+parents=200000 classes=5209787 trials=9546840
+parents=220000 classes=5561934 trials=10379246
+parents=240000 classes=5861947 trials=11043442
+graph classes low half: 6002584 trials=11380523

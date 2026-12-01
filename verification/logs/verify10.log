@@ -1,0 +1,11 @@
+G
+[(0, 4), (5, 6), (4, 7), (1, 8), (2, 8), (7, 8), (3, 9), (5, 9), (6, 9), (7, 9), (8, 9)]
+H
+[(0, 4), (1, 7), (5, 7), (2, 8), (3, 8), (6, 8), (4, 9), (5, 9), (6, 9), (7, 9), (8, 9)]
+nonisomorphic: True
+exact polynomial signatures equal: True
+distinct signature rows: 48 48
+differing rows: 0 0
+PASS: all-angle collision
+degree-5 to degree-4 distance 1 1
+triangle vertex degree profiles [(2, 2, 5), (3, 4, 5)] [(2, 3, 5), (2, 4, 5)]

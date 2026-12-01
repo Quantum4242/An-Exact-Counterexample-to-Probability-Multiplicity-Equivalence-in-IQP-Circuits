@@ -1,0 +1,4 @@
+PASS: general rooted parity switch identity
+PASS: analytic formula agrees with independent representative enumeration (512 each)
+PASS: nonisomorphic
+PASS: exact t=2 comparison on all 1253 atlas graphs (including empty graph); matches: 181 ; differs: 1072
