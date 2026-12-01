@@ -1,0 +1,75 @@
+
+name: Verify IQP
+
+on:
+  push:
+    branches:
+      - main
+      - release-v0.2.0
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run exact verification scripts
+        run: |
+          python code/certificate.py
+          python code/analytic_identity.py
+          python code/related_invariants.py
+          python code/tree_witness.py
+          python code/even_cycle_audit.py
+
+      - name: Rebuild research figures
+        run: python figures/plot_figures.py
+
+  lean-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Lean 4.36.0 project
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: true
+          use-mathlib-cache: true
+
+      - name: Run explicit declaration audit
+        working-directory: lean
+        run: lake env lean Audit.lean
+
+      - name: Audit IQPFinal axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          axiom-audit: true
+          axiom-audit-root: IQPFinal
+          axiom-audit-allow: propext,Classical.choice,Quot.sound
+          lake-package-directory: lean
+
+      - name: Audit cycle-space certificate axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          axiom-audit: true
+          axiom-audit-root: IQPCycleSpaceCertificate
+          axiom-audit-allow: propext,Classical.choice,Quot.sound
+          lake-package-directory: lean
