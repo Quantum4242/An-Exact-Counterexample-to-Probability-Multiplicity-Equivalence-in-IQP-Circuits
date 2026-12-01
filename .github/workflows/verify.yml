@@ -54,22 +54,12 @@ jobs:
         working-directory: lean
         run: lake env lean Audit.lean
 
-      - name: Audit IQPFinal axioms
+      - name: Audit all IQP library axioms
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
           build: false
           axiom-audit: true
-          axiom-audit-root: IQPFinal
-          axiom-audit-allow: propext,Classical.choice,Quot.sound
-          lake-package-directory: lean
-
-      - name: Audit cycle-space certificate axioms
-        uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          build: false
-          axiom-audit: true
-          axiom-audit-root: IQPCycleSpaceCertificate
+          axiom-audit-root: IQP
           axiom-audit-allow: propext,Classical.choice,Quot.sound
           lake-package-directory: lean
