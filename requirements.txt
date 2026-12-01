@@ -1,3 +1,4 @@
-networkx==3.6.1
-numpy==2.3.5
-sympy==1.14.0
+numpy
+matplotlib
+networkx
+sympy

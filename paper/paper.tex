@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\definecolor{linkink}{HTML}{16536B}
+\hypersetup{colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,pdfauthor={Jiashu Wang},pdftitle={An exact counterexample to IQP circuit distinguishability}}
+\graphicspath{{../figures/}{figures/}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.48em plus 0.08em minus 0.05em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\newcommand{\F}{\mathbb F_2}\newcommand{\wt}{\operatorname{wt}}\newcommand{\multiset}[1]{\left\{\!\left\{#1\right\}\!\right\}}
+\title{\vspace{-1.2cm}\bfseries An exact counterexample to IQP circuit distinguishability\\[0.4em]\large A cycle-space identity and a kernel-checked Lean 4 certificate}
+\author{Jiashu Wang}\date{1 December 2026}
+\begin{document}\maketitle\vspace{-1em}
+\begin{abstract}
+Beasley and Montanaro conjectured that the multiplicities of output probabilities within Hamming-weight sectors distinguish any two nonisomorphic graphs encoded by equal-angle instantaneous quantum polynomial-time (IQP) circuits. We exhibit two connected simple graphs on ten vertices and eleven edges for which this invariant agrees at every real circuit angle. In fact, a single weight-preserving permutation matches their complex amplitudes as functions of the angle. Both graphs have a two-dimensional cycle space, and a generating-function identity for their two triangles and five bridges proves the collision without numerical sampling. A separate Lean 4 certificate establishes connectedness, nonisomorphism, and the fixed amplitude permutation using kernel-checked finite integer recurrences; its recorded final axiom audit contains only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. We characterize the corresponding invariant on trees, prove a rooted-attachment closure property, and identify the shortest even cycle as the source of the leading deviation from independent random edge flips. Archived exhaustive-search records support minimum order ten and uniqueness at that order; these search claims are separate from the formal existence theorem.
+\end{abstract}
+\section{The conjecture and the counterexample}
+Beasley and Montanaro~\cite{BM}, Definition 2.4, associate a connected simple graph $G=(V,E)$, $|V|=n$, with the state
+\begin{equation}
+ |\psi_G(\theta)\rangle=\prod_{\{u,v\}\in E}e^{i\theta X_u X_v}|0^n\rangle,\qquad
+ P_G(x;\theta)=|\langle x|\psi_G(\theta)\rangle|^2.
+\end{equation}
+The gates commute. Their Definition 6.2 records the number of bitstrings of weight $w$ attaining any specified probability; equivalently, it records the multiset
+\begin{equation}
+ \mathcal P^{(w)}_G(\theta)=\multiset{P_G(x;\theta):x\in\F^n,\ \wt(x)=w}.
+\end{equation}
+Conjecture 6.5 of~\cite{BM} asserts that a choice of angle in $[0,\pi/2]$ distinguishes each nonisomorphic graph pair by these multisets. We give an explicit counterexample, retaining all zero probabilities and repeated values.
+\begin{theorem}\label{thm:main}
+Let $V=\{0,\ldots,9\}$ and let the edge sets be
+\begin{align*}
+ E_G&=\{04,56,47,18,28,78,39,59,69,79,89\},\\
+ E_H&=\{04,17,57,28,38,68,49,59,69,79,89\},
+\end{align*}
+where $uv$ denotes the unordered pair $\{u,v\}$. The graphs are connected, simple and nonisomorphic. There exists one weight-preserving bijection $\phi:\F^{10}\to\F^{10}$ such that for every $x$ and $\theta\in\mathbb R$,
+\begin{equation}\label{eq:ampmatch}
+ \langle x|\psi_G(\theta)\rangle=\langle\phi(x)|\psi_H(\theta)\rangle.
+\end{equation}
+In particular $\mathcal P_G^{(w)}(\theta)=\mathcal P_H^{(w)}(\theta)$ for all $w,\theta$, refuting Conjecture 6.5.
+\end{theorem}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{graph-pair.pdf}
+\caption{The explicit graph pair. The two triangles in each graph share vertex 9; the remaining five edges are bridges. Only $G$ has a triangle with two degree-two vertices. The layout follows the labeled edge lists, not an illustrative approximation.}\label{fig:graphs}
+\end{figure}
+Both graphs are connected by inspection of the paths to vertex 9 in Fig.~\ref{fig:graphs}; the lists have no loops or repetitions. The sorted degree triples of the triangles of $G$ are $(2,2,5)$ and $(3,4,5)$, whereas those of $H$ are $(2,3,5)$ and $(2,4,5)$. Isomorphisms preserve triangle degree triples. This proves nonisomorphism.
+
+\section{Edge boundaries and the amplitude polynomial}\label{sec:boundary}
+For a subset $S\subseteq E$, let $\partial S\in\F^n$ denote the indicator of its odd-degree vertices, and write
+\[
+ a_G(x,k)=\#\{S\subseteq E:\partial S=x,\ |S|=k\}.
+\]
+Since $(X_uX_v)^2=I$, each gate is $c I+i s X_uX_v$ with $c=\cos\theta$, $s=\sin\theta$. Expanding the product gives the exact homogeneous formula, with $m=|E|$,
+\begin{equation}\label{eq:amplitude}
+ A_G(x;c,s)=\sum_{k=0}^m a_G(x,k)(i s)^k c^{m-k}.
+\end{equation}
+It applies at $c=0$ as well as at generic angles. Equality of all coefficient rows under a fixed weight-preserving bijection suffices for Eq.~\eqref{eq:ampmatch}. For a connected graph, the binary incidence map has rank $n-1$: paths from any vertex to a fixed root give every pair boundary, which spans the even-weight subspace. Its kernel is the cycle space. In our graphs the kernel has dimension $11-10+1=2$, generated by the two triangles; every even boundary has four representatives and every odd boundary has none.
+
+\section{An analytic generating-function identity}\label{sec:identity}
+We give a short proof of the row matching which avoids a large search or numerical calculations. Choose a subset of the five bridges. In each triangle, write the boundary bits at the two noncentral vertices as $(a,b)$ or $(c,d)$; the central bit contributed by a triangle is their XOR. These four bits specify the two triangle edge subsets modulo adding the full triangle. Define $q=\mathbf1_{(a,b)\ne(0,0)}+\mathbf1_{(c,d)\ne(0,0)}$, and let $b_0$ count selected bridges. The edge-subset size polynomial of the full boundary fiber is then
+\begin{equation}\label{eq:fiberpoly}
+ R_{b_0,q}(r)=r^{b_0}(1+r^3)^{2-q}(r+r^2)^q.
+\end{equation}
+Indeed, a triangle with zero boundary contributes subsets of sizes 0 and 3. A triangle with a nonzero boundary contributes subsets of sizes 1 and 2. Each choice of the bridge subset and four triangle bits determines a unique even output: two choices giving the same boundary could differ only by a cycle, and cycles contain no bridge and have zero triangle boundary. There are $2^5 2^4=512$ choices, exactly the number of even outputs.
+
+It remains to count the outputs with given $(w,b_0,q)$. Use variables $z,u,v$ to mark the three statistics. A vertex with incoming triangle bit $j\in\{0,1\}$ and a tree attachment contributes a factor $Z_j,L_j,D_j$ or $C_j$, according as the attachment is absent, a single leaf, two leaves or a two-edge chain. The factor counts the Hamming weight of the vertex and its attached vertices and the selected bridge edges. Enumerating the at most four bridge choices gives
+\begin{equation}\label{eq:branches}
+\begin{array}{c|ll}
+ &j=0&j=1\\\midrule
+ Z&1&z\\
+ L&1+uz^2&z(1+u)\\
+ D&1+(2u+u^2)z^2&z(1+2u)+u^2z^3\\
+ C&1+(2u+u^2)z^2&z(1+u+u^2)+uz^3.
+\end{array}
+\end{equation}
+For example, if the two chain edges have selection bits $e,f$, the outer two vertices have bits $e\oplus f,f$, and the root has bit $j\oplus e$. This yields the row for $C$. Notice $D_0=C_0$.
+
+For $G$, take the noncentral pairs $(5,6)$ and $(7,8)$; the chain attaches at 7, two leaves at 8, and one leaf at 9. For $H$, use $(5,7)$ and $(6,8)$; the single leaf attaches at 7, the two leaves at 8, and the chain at 9. With $p=a\oplus b\oplus c\oplus d$ and $q$ as above, the generating functions are thus
+\begin{align}
+ F_G(z,u,v)&=\sum_{a,b,c,d\in\{0,1\}} v^q Z_a Z_b C_c D_d L_p,\\
+ F_H(z,u,v)&=\sum_{a,b,c,d\in\{0,1\}} v^q Z_a L_b Z_c D_d C_p.
+\end{align}
+Expanding the sixteen terms, collecting the powers of $v$, and using $D_0=C_0$ gives
+\begin{align}
+ F_G-F_H&=v(1-v) C_0 B,\\
+ B&=C_0L_0z^2+C_0L_1z-2C_1L_0z-D_1L_0z+D_1L_1\\
+  &=zL_0(zC_0-2C_1-D_1)+L_1(zC_0+D_1).
+\end{align}
+The branch polynomials obey
+\[
+ zC_0-2C_1-D_1=-2z(1+u)^2,\qquad zC_0+D_1=2L_0L_1.
+\]
+Since $L_1=z(1+u)$, these identities give $B=0$. Hence
+\begin{equation}\boxed{F_G(z,u,v)=F_H(z,u,v).}\label{eq:identity}\end{equation}
+For every triple $(w,b_0,q)$ the two graphs have the same number of even outputs with that triple, and Eq.~\eqref{eq:fiberpoly} fixes their full coefficient row. Pair the outputs within each triple in any order; pair the odd outputs of each weight arbitrarily. This gives the required angle-independent bijection and proves Theorem~\ref{thm:main} by Eq.~\eqref{eq:amplitude}. The calculation of Eq.~\eqref{eq:identity} can be reproduced using the short exact symbolic script \texttt{code/analytic\_identity.py}. It is also independently checked against direct enumeration of all edge subsets of each graph.
+
+\section{Exact finite certificate and formal verification}
+The analytic argument can be supplemented by a compact finite certificate. In an even sector the sorted four-tuple $\boldsymbol\ell$ of edge-subset sizes determines the coefficient row; the number of times each four-tuple occurs is shown in Table~\ref{tab:cert}. In odd sectors all rows vanish with multiplicity $\binom{10}{w}$. Across both graphs there are 48 common classes of pairs $(w,\text{coefficient row})$, of total multiplicity 1024. This is a count of formal coefficient classes, not a claim of 48 distinct numerical probabilities at a fixed angle.
+\begin{table}[htbp]\centering\small
+\input{certificate-table.tex}
+\caption{Complete even-sector size-tuple certificate, identical for $G$ and $H$. Each entry is the sorted four-tuple followed by its multiplicity $N$; digits \texttt{a} and \texttt{b} stand for 10 and 11. The five odd sectors each consist of one zero-row class.}\label{tab:cert}
+\end{table}
+
+The independent Python checker \texttt{code/certificate.py} enumerates only 2048 subsets per graph and uses integer XOR and popcount operations. It compares the full multisets and produces a fixed matching by sorting labels within each class. The Lean development uses a separately archived matching and the recurrence
+\[
+ a_{j+1}(x,k)=a_j(x,k)+\begin{cases}a_j(x\oplus m_e,k-1)&k>0,\\0&k=0,\end{cases}
+\]
+where $m_e$ is the endpoint mask of the next edge; $a_0(x,k)=\mathbf1_{x=k=0}$. Packed tables are generated externally but checked entrywise against each step using Lean's kernel. The proof of \texttt{graph\_hom} identifies the homogeneous sum with the complex-amplitude recurrence. The fixed matching yields a permutation of the paired weight--probability rows, which remains a permutation after filtering and projecting.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{p{0.32\linewidth}p{0.59\linewidth}}\toprule
+Verified object & Lean declaration / module \\\midrule
+Exact boundary fibers & \texttt{exact\_fibers\_G}, \texttt{exact\_fibers\_H} \\
+Integer recurrence rows & \texttt{recurrence\_matches\_cycle\_G/H} \\
+Pairing and amplitude evaluation & \texttt{mate\_perm}, \texttt{cycle\_matched\_output}, \texttt{graph\_hom} \\
+Probability multiplicities & \texttt{IQPFinal.circuit\_group\_perm} \\
+Fixed amplitude permutation & \texttt{IQPFinal.fixed\_mate\_amplitudes} \\
+Connected counterexample & \texttt{IQPFinal.connected\_counterexample} \\\bottomrule
+\end{tabular}
+\caption{Main components of the delivered Lean certificate.}\label{tab:lean}
+\end{table}
+The archived builds use Lean 4.36.0 and pinned Mathlib. The original build and the subsequent incremental build are recorded in \texttt{lean/verification/}. The latter adds \texttt{connected\_G}, \texttt{connected\_H}, \texttt{circuitAmplitude\_match}, \texttt{fixed\_mate\_amplitudes} and \texttt{connected\_counterexample}. The two connectedness proofs use Mathlib's \texttt{SimpleGraph.Connected}: every vertex reaches vertex 9 in at most three edges. The fixed-mate theorem asserts that the list is a permutation of all 1024 labels and matches weights and complex amplitudes for every real $c,s$. The independent \texttt{Audit.lean} run reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for both final theorems and the fixed-mate theorem. The formal circuit uses the scalar amplitude recurrence, whose correspondence to the Pauli operator product follows from the expansion in Section~\ref{sec:boundary}. The branch identity in Section~\ref{sec:identity} is an independent mathematical proof.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.68\linewidth]{coefficient-certificate.pdf}
+\caption{The common coefficient histogram: 48 classes across all 11 weight sectors, with counts at right. The colors encode exact integer coefficients, not probabilities or numerical errors.}\label{fig:certificate}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.9\linewidth]{sector-probabilities.pdf}
+\caption{Total probability in each even Hamming-weight sector, evaluated from the common exact polynomial rows. The plots illustrate the identity; the proof is independent of sampled angles.}\label{fig:sectors}
+\end{figure}
+
+\section{Relation to Ising graph invariants}
+The bivariate Ising polynomial is a classical graph invariant~\cite{AM,Vinci,Izquierdo}. In cut notation it can be expressed, up to a monomial and variable change relative to spin-energy conventions, as
+\[
+ Z_G(t,y)=\sum_{s\in\F^n}t^{\wt(s)}y^{\operatorname{cut}_G(s)}.
+\]
+Here $\operatorname{cut}_G(s)$ counts edges with unlike endpoint bits. The two ten-vertex graphs in Theorem~\ref{thm:main} also have equal $Z_G$. There is a general reason for this, when the stronger amplitude matching holds. For two graphs with the same number of edges, the Walsh representation gives
+\[
+ \sum_x z^{\wt(x)} A_G(x;\cos\theta,\sin\theta)=2^{-n}\sum_s e^{i\theta(m-2\operatorname{cut}_G(s))}(1+z)^{n-\wt(s)}(1-z)^{\wt(s)}.
+\]
+A weight-preserving all-angle amplitude match equates the left sides. Distinct cut sizes have distinct Fourier frequencies; for a fixed frequency the polynomials $(1+z)^{n-j}(1-z)^j$ are linearly independent, as is seen by dividing by $(1+z)^n$ and setting $t=(1-z)/(1+z)$. Consequently the two-variable cut/weight enumerators agree. This implication concerns amplitudes; we do not assert the same implication for arbitrary probability-multiplicity matches.
+
+Equality of the classical Ising polynomial does not, conversely, force IQP probability-multiplicity equality. For illustration, on seven vertices consider the two edge lists
+\[
+ A=\{01,04,12,14,23,36,45\},\quad B=\{04,12,13,14,25,26,56\}.
+\]
+Direct enumeration of their 128 spin configurations gives identical cut/weight enumerators. For $\tan\theta=2$ the probability at output $x$ has numerator $\left|\sum_k a(x,k)(2i)^k\right|^2$ and denominator $5^7$. In sector $w=2$, the numerator 5120 occurs once for $A$ and never for $B$. The two statements are checked by \texttt{code/related\_invariants.py}. This example illustrates why the classical Ising collision alone does not establish the present conjecture's negation.
+
+Prior literature includes small-order co-Ising searches and examples~\cite{AM,Vinci,Izquierdo,Markstrom}. We make no priority claim about the underlying graph pair as a classical co-Ising example. The contribution here is its all-angle IQP collision and the explicit triangle/bridge identity, together with a formal certificate. The related-work search is documented in the companion repository; we do not identify the witnesses with any particular earlier co-Ising catalogue entry.
+
+\subsection{An exact polynomial criterion}
+The probability invariant itself, which is weaker than matching amplitude rows, also admits a finite characterization. Set $t=\tan\theta$, $z=t^2$, and define
+\[
+ Q_{G,x}(z)=\left|\sum_{k=0}^{m} a_G(x,k)(it)^k\right|^2.
+\]
+The odd powers of $t$ cancel, so $Q_{G,x}\in\mathbb Z[z]$. For $\cos\theta\ne0$, the probability equals $Q_{G,x}(z)/(1+z)^m$. If two graphs have equal probability multisets at every angle, their edge counts agree: the unique weight-zero output has $P_G(0;\theta)=1-m\theta^2+O(\theta^4)$, because no simple graph has a nonempty zero-boundary edge subset of size one or two. For the same $n,m$, equality of the multisets at every angle is equivalent to equality of the multisets of $Q_{G,x}$ in each weight sector. Indeed, choose a positive $z$ outside the finite union of the zero sets of differences of distinct polynomials in the two lists. At that point the evaluation map on their union is injective. The converse follows by evaluation, and continuity covers $\theta=\pi/2$. This is the exact criterion behind the search.
+
+\subsection{Trees and the Ising polynomial}
+For a tree the boundary map is injective on edge subsets, hence $P_G(\partial S;\theta)=s^{2|S|}c^{2(m-|S|)}$. Write
+\[
+ W_G(x,y)=\sum_{S\subseteq E}x^{\wt(\partial S)}y^{|S|}.
+\]
+For any graph, using the binary Fourier expansion of $x^{\wt(b)}$ and summing over edge subsets gives
+\begin{equation}
+ W_G(x,y)=\frac{(1+x)^n(1+y)^m}{2^n}
+ Z_G\!\left(\frac{1-x}{1+x},\frac{1-y}{1+y}\right).
+\end{equation}
+The equality is a polynomial identity after clearing denominators. The variable transformation is invertible as a rational transformation. For trees of equal order, $W_G=W_H$ implies equality of every sector's probability multiset, including zero outcomes, because each subset contributes one output. Conversely, equality of the Hamming-weight distributions at all angles implies $W_G=W_H$: for each weight, the distribution is a linear combination of the linearly independent functions $p^k(1-p)^{m-k}$, where $p=\sin^2\theta$. Dividing by $(1-p)^m$ on $0<p<1$ reduces independence to that of powers of $p/(1-p)$. Thus for trees of the same order the full-angle Ising polynomial, Hamming-weight distribution, and probability-multiplicity invariant have the same distinguishing power. The isomagnetic eleven-vertex trees in Andr\'en and Markstr\"om~\cite{AM} already furnish tree counterexamples by this implication; their classical discovery is not claimed here. The ten-vertex construction is stronger in order and gives an amplitude match even in the presence of cycles.
+
+\section{A precise criterion for interference}
+The IQP--Ising and IQP--Tutte correspondences are established tools~\cite{Mann}; here they give a direct explanation for the behavior of the witness graphs. Compare $P_G$ with the classical distribution $P_{\mathrm{cl}}$ obtained by selecting each edge independently with probability $\sin^2\theta$ and outputting the odd-degree boundary. The following statement is about this specific classical model, not about general efficient classical simulability.
+\begin{theorem}\label{thm:cycles}
+The distributions $P_G(\cdot;\theta)$ and $P_{\mathrm{cl}}(\cdot;\theta)$ agree at all real angles if and only if $G$ contains no simple even cycle. If the shortest even cycle has length $2r$ and there are $N_{2r}$ undirected simple cycles of that length, then
+\[
+ P_G(0;\theta)-P_{\mathrm{cl}}(0;\theta)
+ =2(-1)^rN_{2r}\theta^{2r}+O(\theta^{2r+2})
+ \quad(\theta\to0).
+\]
+\end{theorem}
+\begin{proof}
+For a vertex subset $T$, define the Fourier characteristic function
+\[\widehat P(T)=\sum_x(-1)^{\sum_{u\in T}x_u}P(x).\]
+Conjugation by $Z_T=\prod_{u\in T}Z_u$ reverses the sign of precisely those commuting gates on the cut $\delta(T)$. Thus the expectation reduces to a product with angle $-2\theta$ on the cut. Every surviving edge subset has even size (the cut is bipartite), so its sign is unchanged by replacing $-2\theta$ with $2\theta$. Using Eq.~\eqref{eq:amplitude},
+\begin{equation}\label{eq:cut}
+ \widehat P_G(T)=\sum_{S\subseteq\delta(T),\,\partial S=0}
+ (i\sin 2\theta)^{|S|}(\cos2\theta)^{|\delta(T)|-|S|}.
+\end{equation}
+The classical characteristic function is the empty-subset term, $(\cos2\theta)^{|\delta(T)|}$. Each cut subgraph is bipartite. A nonempty even-degree subgraph of a cut decomposes into edge-disjoint simple even cycles. If $G$ has no even cycles, all these sums contain only the empty subset, so Fourier inversion establishes equality of the distributions.
+
+Otherwise let $2r$ be the minimum even-cycle length. The lowest possible degree in $\theta$ of a nonempty term in Eq.~\eqref{eq:cut} is $2r$. The terms of exactly this degree arise precisely from the simple $2r$-cycles lying wholly in the cut. Their coefficients are $(-1)^r 2^{2r}$. A specified cycle of length $2r$ lies in $2^{n-2r+1}$ cuts counted by their defining vertex subsets (the two alternating assignments on the cycle, arbitrary bits elsewhere). At the zero output Fourier inversion averages the characteristic functions over all $2^n$ subsets. Summing the leading coefficients gives $2(-1)^rN_{2r}$; all remaining terms have even degree at least $2r+2$. It is nonzero, so equality at every angle is impossible.
+\end{proof}
+In particular the two triangles in each witness graph do not produce an even cycle. Although several edge subsets contribute coherently to each even-weight amplitude, their net probability equals the independent-flip probability. An independent exact regression on the 1,253 graphs of the NetworkX graph atlas (including the empty graph) gives 181 graphs with no even cycle and 1,072 with one, and confirms the stated leading coefficient and the full polynomial equalities in the former class (\texttt{code/even\_cycle\_audit.py}). The theorem is analytic, rather than an inference from this regression. For a pure even cycle $C_{2r}$ the full difference is $2(-1)^r(\sin\theta\cos\theta)^{2r}$, as illustrated in Fig.~\ref{fig:interference}.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\linewidth]{cycle-interference.pdf}
+\caption{Exact return-probability differences for even cycles of length four through ten; odd cycles give identically zero difference. The alternating sign and the order at the origin are fixed by Theorem~\ref{thm:cycles}.}\label{fig:interference}
+\end{figure}
+
+\section{Extension to infinite families}
+Let $R$ be any fixed rooted connected simple graph, and write $G\circ R$ for the graph obtained by identifying one copy of the root with each vertex of $G$, leaving all other vertices of the copies disjoint.
+\begin{proposition}\label{prop:graft}
+If the two graphs $G,H$ on $n$ vertices have equal IQP probability multisets at every angle in every Hamming-weight sector, the same holds for $G\circ R$ and $H\circ R$. If the original amplitudes match under a fixed weight-preserving bijection for every angle, the extensions admit such a bijection as well.
+\end{proposition}
+\begin{proof}
+Write the output in each copy of $R$ away from its root as $y_j$. Each local edge subset has an even boundary, so its root bit is forced to be $r_j=\wt(y_j)\bmod 2$. The edge subsets in the base graph and the $n$ copies partition all edges. For base boundary $x$ the full output consists of root bits $x_j\oplus r_j$ and the interior words $y_j$. Expansion of the commuting gate products gives the factorization of its amplitude as $A_G(x)\prod_j A_R(r_j,y_j)$; in particular its probability is the product of the corresponding probabilities. This parametrization of full output labels by $(x,(y_j)_j)$ is bijective. Fix a weight-preserving base matching $x\mapsto x'$ of equal probabilities at the angle in question. Choose for each $x$ a coordinate permutation $\pi_x$ sending the bits of $x$ to those of $x'$. Send $y_j$ to the identical word in copy $\pi_x(j)$. The map is bijective, preserves total output weight and preserves the product of local probabilities. If the base matching is fixed for all angles and matches complex amplitudes, the same construction with fixed $\pi_x$ preserves all amplitudes as well.
+\end{proof}
+Taking $R$ to be a path with $k$ vertices rooted at an end gives connected nonisomorphic counterexamples on $10k$ vertices for every $k\ge1$. The base graph is recovered by $k-1$ simultaneous rounds of deleting leaves: every original vertex has at least one original neighbor, and until the last round it has an additional attachment neighbor, so it is never deleted. The maximum degree is at most six. The same construction from the eleven-vertex tree witnesses (explicitly checked in \texttt{code/tree\_witness.py}) gives tree counterexamples on $11k$ vertices, with maximum degree at most five. Taking $R$ to be a cycle with $k\ge3$ vertices gives another family on $10k$ vertices with maximum degree at most seven: the added vertices have degree two and all original vertices degree at least three, so the original graph is recovered as the induced graph on vertices of degree at least three. The proposition and Theorem~\ref{thm:cycles} are mathematical extensions of the explicit witness, not additional claims of Lean verification.
+
+\section{Computational search for minimum order}
+A prior exact-integer computational search supplied the candidate pair. At a rational tangent $t=2$, the finite-field Walsh-transform method evaluates each probability as a residue with an invertible denominator $2^{2n}5^m$; deterministic sector-wise hash keys can merge distinct multisets, but cannot separate equal ones. Thus the test is a necessary filter for any all-angle collision. The archived logs report no modular candidates through order nine (274,668 unlabeled graphs at order nine), and one surviving pair among 12,005,168 graphs at order ten using additional necessary low-order coefficient filters. The search archive includes the generation, scanning and filtering code, checksums and logs. Its full generation and screening have not been independently rerun for this release, and their completeness is not part of the Lean theorem. We therefore report minimum order ten and uniqueness at that order as archived computational evidence, rather than as additional formal theorems. No claim is made about edge-minimality independent of graph order. The analytic proof and the Lean proof of existence do not rely on the exhaustive search.
+
+\section{Reproducibility and AI assistance}
+The companion repository contains the LaTeX source, reproducible vector figures, integer and symbolic checkers, historical search archive, audited Lean sources, a pinned toolchain, and original build and axiom logs. The source of the explicit tree witness is included separately for reproduction. From its root run \texttt{python code/certificate.py}, \texttt{python code/related\_invariants.py} and (with SymPy) \texttt{python code/analytic\_identity.py}. With NetworkX installed, \texttt{python code/even\_cycle\_audit.py} checks the interference criterion and leading return coefficient. From \texttt{lean/} use \texttt{lake exe cache get}, \texttt{lake build IQP} and \texttt{lake env lean Audit.lean}. The archived builds used local cached dependencies. The original and incremental audit logs are included.
+
+\paragraph{AI assistance.} OpenAI ChatGPT and Codex assisted with literature searches, candidate construction, mathematical derivations, formalization, verification programs, figures and manuscript preparation. The author is responsible for the accuracy and integrity of the work.
+
+\begin{thebibliography}{9}\small
+\bibitem{BM} S. Beasley and A. Montanaro, \emph{Testing graph isomorphism using simple quantum circuits}, arXiv:2610.19962v1 (2026), especially Definition 2.4 and Conjecture 6.5. \href{https://arxiv.org/abs/2610.19962}{arXiv}.
+\bibitem{AM} D. Andr\'en and K. Markstr\"om, The bivariate Ising polynomial of a graph, \emph{Discrete Applied Mathematics} \textbf{157}, 2515--2524 (2009). \href{https://doi.org/10.1016/j.dam.2009.02.021}{DOI}.
+\bibitem{Vinci} W. Vinci, K. Markstr\"om, S. Boixo, A. Roy, F. M. Spedalieri, P. A. Warburton and S. Severini, Hearing the shape of the Ising model with a programmable superconducting-flux annealer, \emph{Scientific Reports} \textbf{4}, 5703 (2014). \href{https://arxiv.org/abs/1307.1114}{arXiv}.
+\bibitem{Izquierdo} Z. Gonzalez Izquierdo, R. Zhou, K. Markstr\"om and I. Hen, Discriminating nonisomorphic graphs with an experimental quantum annealer, \emph{Phys. Rev. A} \textbf{102}, 032622 (2020). \href{https://arxiv.org/abs/2005.01241}{arXiv}.
+\bibitem{Mann} R. L. Mann, Simulating quantum computations with Tutte polynomials, \emph{npj Quantum Information} \textbf{7}, 141 (2021). \href{https://doi.org/10.1038/s41534-021-00477-0}{DOI}.
+\bibitem{Markstrom} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, in \emph{Graph Polynomials}, CRC Press, pp. 123--138 (2017). \href{https://arxiv.org/abs/1401.6335}{arXiv}.
+\end{thebibliography}
+\end{document}

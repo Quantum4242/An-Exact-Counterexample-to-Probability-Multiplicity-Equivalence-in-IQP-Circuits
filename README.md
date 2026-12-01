@@ -1,94 +1,65 @@
-# Exact Probability-Multiplicity Collision for Nonisomorphic Graphs in IQP Circuits
+# Exact counterexamples to IQP circuit distinguishability
 
-**Status:** preliminary research release (`v0.1.0`), 1 December 2026.  
-**Scope:** an explicit candidate counterexample, exact-integer verification artifacts, and partial Lean 4 formalization. The end-to-end strict Lean proof is **not yet complete**.
+[![Verify IQP](https://github.com/Quantum4242/An-Exact-Counterexample-to-Probability-Multiplicity-Equivalence-in-IQP-Circuits/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Quantum4242/An-Exact-Counterexample-to-Probability-Multiplicity-Equivalence-in-IQP-Circuits/actions/workflows/verify.yml)
 
-[简体中文说明](README.zh-CN.md) · [Project status](docs/STATUS.md) · [Formalization notes](docs/FORMALIZATION.md) · [Reproduction notes](docs/REPRODUCIBILITY.md) · [Release scope](docs/RELEASE_SCOPE.md)
+**Jiashu Wang · v0.2.0 — research manuscript and formal certificate (2026-12-01).**
 
-## Overview
+[Paper (PDF)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [中文论文 PDF](paper/paper-zh.pdf) · [中文说明](README.zh-CN.md) · [Research log](docs/RESEARCH_LOG.md) · [Priority audit](docs/ORIGINALITY.md) · [Release scope](docs/RELEASE_SCOPE.md)
 
-This project studies a probability-multiplicity graph invariant associated with simple instantaneous quantum polynomial-time (IQP) circuits. It records an explicit pair of nonisomorphic connected simple graphs, each with 10 vertices and 11 edges, for which the available exact calculations indicate that the output-probability multisets agree separately in every Hamming-weight sector, for every real circuit angle.
+We give an explicit counterexample to Conjecture 6.5 of Beasley and Montanaro, [*Testing graph isomorphism using simple quantum circuits*, arXiv:2610.19962v1](https://arxiv.org/abs/2610.19962). The two connected, nonisomorphic 10-vertex, 11-edge graphs have identical IQP probability multisets within every Hamming-weight sector, for every circuit angle. A single weight-preserving output permutation even matches their complex amplitudes.
 
-For a graph `G`, angle `θ`, and Hamming weight `w`, write
+![The actual labeled witness graphs](figures/graph-pair.png)
 
-\[
-\mathcal P_G^{(w)}(\theta)
-=\!\left\{P_G(x;\theta):x\in\{0,1\}^{10},\ |x|=w\right\}\!,
-\]
+## Results and evidence
 
-where braces denote a **multiset** (multiplicities are retained). The target identity is
+- **Analytic witness:** the cycle space has dimension two; each even boundary has four representatives. A short branch-polynomial identity matches the coefficient histograms and proves the all-angle collision without a numerical search.
+- **Formal certificate:** the supplied strict Lean 4.36.0 project has a recorded successful build and independent final audit of `IQPFinal.counterexample`. Its only reported axioms are `propext`, `Classical.choice`, and `Quot.sound`. The incremental build additionally verifies `IQPFinal.connected_counterexample` and `IQPFinal.fixed_mate_amplitudes` with the same three axioms. See [audit output](lean/verification/increment-axioms.log).
+- **General results:** a finite polynomial criterion for all-angle probability-multiplicity equality; equivalence to the bivariate Ising polynomial for trees; rooted-attachment preservation; an even-cycle criterion for equality with independent random edge flips, and the exact leading return-probability difference.
+- **Search evidence:** the historical exhaustive-search archive reports no collision below order ten and one surviving pair at order ten. The large scan was not rerun for this release; its completeness and uniqueness are not Lean theorems.
 
-\[
-\mathcal P_G^{(w)}(\theta)=\mathcal P_H^{(w)}(\theta)
-\qquad\text{for every }\theta\in\mathbb R\text{ and }w\in\{0,\ldots,10\}.
-\]
+![The 48 common exact coefficient classes](figures/coefficient-certificate.png)
 
-The project is motivated by the universal distinguishing claim in Definition 6.2 / Conjecture 6.5 of Beasley and Montanaro, *Testing graph isomorphism using simple quantum circuits* (arXiv:2610.19962v1, 2026). The present repository should be read as a **candidate counterexample and research record**, not as a peer-reviewed result or a completed end-to-end formal proof.
+The two analytic proofs (the branch identity and the general extensions) are provided in the manuscript, independently of the Lean finite certificate. The classical co-Ising literature and IQP--Tutte correspondence are credited; no blanket novelty guarantee is claimed.
 
-## The graph pair
+## Repository layout
 
-Both graphs are connected simple graphs on vertices `0,...,9`.
+| Path | Purpose |
+| --- | --- |
+| `paper/` | Manuscript, typeset PDF and exact certificate table |
+| `figures/` | Reproducible vector figures, PNG previews and plotting source |
+| `code/` | Exact direct enumeration, symbolic identity and regression checks |
+| `lean/` | Strict formalization and connectivity/amplitude increment, pinned dependencies and build/audit logs |
+| `verification/` | Independent reruns, coefficient and pairing certificates |
+| `archive/` | Historical minimality-search archive; not rerun |
+| `docs/` | Scope, provenance, audit and final-review checklist |
 
-```text
-G = [(0,4), (5,6), (4,7), (1,8), (2,8), (7,8),
-     (3,9), (5,9), (6,9), (7,9), (8,9)]
+## Reproduce
 
-H = [(0,4), (1,7), (5,7), (2,8), (3,8), (6,8),
-     (4,9), (5,9), (6,9), (7,9), (8,9)]
+Python 3.10+; for the auxiliary checks and plots, `pip install -r requirements.txt`.
+
+```sh
+python code/certificate.py
+python code/analytic_identity.py
+python code/related_invariants.py
+python code/tree_witness.py
+python code/even_cycle_audit.py
+python figures/plot_figures.py
 ```
 
-The graphs are nonisomorphic. One graph-invariant certificate used in the Lean development is that `G` has a triangle containing two degree-2 vertices, whereas `H` has no such triangle.
+The exact witness checker uses only the standard library. Symbolic identity uses SymPy; tree/Atlas checks use NetworkX. The plotting script uses floating-point arithmetic only for illustrations, not certification.
 
-The output-label map `mate : {0,...,1023} → {0,...,1023}` is a permutation preserving Hamming weight. It is **not** a graph isomorphism and does not identify the graphs as isomorphic.
+For Lean, from `lean/`:
 
-## Main mathematical route
-
-The circuit amplitude can be represented by a homogeneous polynomial with 12 integer coefficient slots. Its probability is then determined by an exact integer numerator vector. Matching the corresponding coefficient-row multisets within each Hamming-weight sector is therefore sufficient to establish the probability-multiset identity for every real angle, without floating-point sampling.
-
-The cycle-space reduction uses the fact that each graph has cycle-space dimension
-
-\[
-|E|-|V|+1=11-10+1=2,
-\]
-
-with two triangle generators. Every even output boundary has four edge-subset representatives; odd-weight boundaries have none. This compresses the relevant edge-subset fiber to four representatives per even output.
-
-## What is included
-
-- The earlier Lean development of graph nonisomorphism, circuit semantics, coefficient-table refinement, probability algebra/evaluation, and probability-multiset statements.
-- Cycle-space certificate snapshots `v2` and `v3`.
-- Exact-integer Python verification scripts.
-- Archived graph-enumeration, minimality-audit, and analytic-proof artifacts.
-- A Lean Web screenshot and dated reproduction notes.
-
-See the directory guide below and the detailed status documents.
-
-## Formalization status — read before citing
-
-1. The original end-to-end Lean candidate compiled in Lean Web, but its probability-signature permutation proof uses `native_decide`; the resulting extra trust dependency is visible in `#print axioms`. It therefore does **not** satisfy this project's strict final acceptance standard.
-2. The cycle-space certificate `v3` was subsequently run in Lean Web (Lean `v4.37.0-rc1`). The available `#print axioms` outputs for the cycle-space declarations report only the standard baseline dependencies (`propext`, `Classical.choice`, `Quot.sound`; `cycle_toggles_length` reports `propext`, `Classical.choice`). No `sorryAx`, user-added axiom, or `native_decide`-generated axiom is reported for those audited cycle-space declarations.
-3. The cycle-space certificate has **not yet been connected successfully** to the full circuit-amplitude/probability-multiset chain. The attempted append-only bridge from 1 December 2026 failed to compile and is deliberately excluded from this release.
-4. A clean local Lake build with a fully pinned Mathlib dependency has not yet been completed. The browser proof session and the local Windows Lean setup are separate environments.
-
-Consequently, this release does **not** claim that the final theorem `IQPFinal.counterexample` has a fully audited, no-extra-trust dependency chain.
-
-## Reproduction
-
-The standalone cycle-space check uses only the Python standard library:
-
-```bash
-python3 verification/python/verify_iqp_cycle_space.py
+```sh
+lake exe cache get
+lake build IQP
+lake env lean Audit.lean
 ```
 
-Other scripts and their historical outputs are provided under `verification/`. The archived `n=9` / `n=10` graph-generation and filtering logs are computational evidence; the full C++ exhaustive generation was not rerun as part of the 1 December 2026 Python rerun. See [reproduction notes](docs/REPRODUCIBILITY.md) for the exact scope.
+See [original strict package instructions](lean/README.md) for the pinned environment and cached build. The present release preparation checked the original hashes and read the audit logs; it did not execute a new Lean build. From `paper/` run `pdflatex paper.tex` twice for the English manuscript, or `xelatex paper-zh.tex` twice for the Chinese manuscript (requires Noto Serif CJK SC and Noto Sans CJK SC).
 
-## Reference
+## Status
 
-Samuel Beasley and Ashley Montanaro, “Testing graph isomorphism using simple quantum circuits,” arXiv:2610.19962v1 (2026).  
-<https://arxiv.org/abs/2610.19962>
+This is an unrefereed research manuscript. The formal theorem uses the scalar recurrence; the Pauli-product expansion and general extensions are proved in the manuscript. The two archived Lean builds used pinned dependencies, and the incremental build reused existing proof caches. The complete merged source hash check is recorded in `verification/merged-lean-hashes.log`.
 
-## Disclosure and license
-
-AI assistance was used in parts of the research, coding, and formalization workflow. The mathematical claims and proof status should be independently reviewed.
-
-No license is assigned in this preliminary release. Unless a license is added, public availability on GitHub does not grant permission to reuse the code or documentation.
+Substantial AI assistance (ChatGPT and Codex) was used for candidate search, proof development, programming, formalization, analysis and drafting. No AI system is listed as an author. No license is assigned without the rights holder's decision.

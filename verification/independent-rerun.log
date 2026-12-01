@@ -1,0 +1,3 @@
+PASS: connected graphs, distinct triangle profiles, all 2048 subsets per graph, 1024 outputs, 48 identical (weight, size tuple) classes.
+Triangle degree profiles: [(2, 2, 5), (3, 4, 5)] [(2, 3, 5), (2, 4, 5)]
+Independent fixed weight-preserving mate verified.

@@ -1,0 +1,59 @@
+ℹ [58/78] Built IQP.CycleDefs (1.5s)
+info: IQP/CycleDefs.lean:209:0: 'IQPCycleSpaceCertificate.cycle_toggles_length' depends on axioms: [propext]
+ℹ [3978/4016] Built IQP.Permutation (73s)
+info: IQP/Permutation.lean:9:0: 'IQPCycleSpaceCertificate.mate_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3979/4016] Built IQP.Fibers (73s)
+info: IQP/Fibers.lean:8:0: 'IQPCycleSpaceCertificate.fiber_complete_G' depends on axioms: [propext]
+info: IQP/Fibers.lean:14:0: 'IQPCycleSpaceCertificate.fiber_complete_H' depends on axioms: [propext]
+info: IQP/Fibers.lean:20:0: 'IQPCycleSpaceCertificate.fiber_sound_G' depends on axioms: [propext]
+info: IQP/Fibers.lean:26:0: 'IQPCycleSpaceCertificate.fiber_sound_H' depends on axioms: [propext]
+info: IQP/Fibers.lean:32:0: 'IQPCycleSpaceCertificate.boundary_even_G' depends on axioms: [propext]
+info: IQP/Fibers.lean:38:0: 'IQPCycleSpaceCertificate.boundary_even_H' depends on axioms: [propext]
+info: IQP/Fibers.lean:44:0: 'IQPCycleSpaceCertificate.cycle_toggles_nodup_G' depends on axioms: [propext]
+info: IQP/Fibers.lean:50:0: 'IQPCycleSpaceCertificate.cycle_toggles_nodup_H' depends on axioms: [propext]
+✔ [3985/4016] Built IQP.TableCheck (4.7s)
+ℹ [3987/4016] Built IQP.Paired (75s)
+info: IQP/Paired.lean:8:0: 'IQPCycleSpaceCertificate.matched_cycle_rows' depends on axioms: [propext]
+ℹ [3988/4016] Built IQP.RowsH (26s)
+info: IQP/RowsH.lean:210:0: 'IQPCycleSpaceCertificate.recurrence_matches_cycle_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3990/4016] Built IQP.ExactFibers (29s)
+warning: IQP/ExactFibers.lean:28:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: IQP/ExactFibers.lean:32:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: IQP/ExactFibers.lean:39:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: IQP/ExactFibers.lean:49:0: 'IQPCycleSpaceCertificate.exact_fibers_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IQP/ExactFibers.lean:50:0: 'IQPCycleSpaceCertificate.exact_fibers_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4004/4016] Built IQP.RowsG (24s)
+info: IQP/RowsG.lean:210:0: 'IQPCycleSpaceCertificate.recurrence_matches_cycle_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4006/4016] Built IQP.Certificates (1.2s)
+⚠ [4008/4016] Built IQP.Semantics (67s)
+warning: IQP\Semantics.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: IQP\Semantics.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: IQP\Semantics.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: IQP/Semantics.lean:99:0: 'IQPNonIso.degree_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IQP/Semantics.lean:100:0: 'IQPNonIso.G_has_lowTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IQP/Semantics.lean:101:0: 'IQPNonIso.H_no_lowTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IQP/Semantics.lean:102:0: 'IQPNonIso.nonisomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: IQP/Semantics.lean:152:57: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: IQP/Semantics.lean:152:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [4009/4016] Ran IQP.Semantics:irArts
+warning: IQP\Semantics.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: IQP\Semantics.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: IQP\Semantics.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4010/4016] Built IQP.Bridge (8.4s)
+ℹ [4012/4016] Built IQP.Counterexample (8.9s)
+info: IQP/Counterexample.lean:60:0: 'IQPFinal.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4014/4016] Built IQP (7.4s)
+Build completed successfully (4016 jobs).

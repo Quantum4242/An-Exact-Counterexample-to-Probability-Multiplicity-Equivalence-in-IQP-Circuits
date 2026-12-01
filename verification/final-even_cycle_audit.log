@@ -1,0 +1,2 @@
+PASS: 1253 Atlas graphs; 181 without even cycles, 1072 with even cycles.
+Exact leading return coefficient verified; all probability polynomials agree with the independent-flip model on no-even-cycle graphs.

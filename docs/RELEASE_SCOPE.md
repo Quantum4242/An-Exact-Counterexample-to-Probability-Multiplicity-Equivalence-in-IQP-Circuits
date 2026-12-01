@@ -1,12 +1,15 @@
-# Release scope and exclusions
+# Claims, evidence, and remaining gaps
 
-Included files are a curated snapshot of the research state on 1 December 2026.
+| Claim | Evidence in this package | Limitation |
+| --- | --- | --- |
+| Existence of explicit all-angle IQP probability collision | Analytic proof; strict Lean final theorems and increment axiom log; exact independent Python | New Lean build not rerun here |
+| Both graphs connected and simple, nonisomorphic | Labeled edge lists, triangle-degree argument, independent checks; Lean proves simple/nonisomorphic | `connected_counterexample` additionally proves both graphs connected |
+| Fixed all-angle amplitude permutation | Branch identity and cycle-space polynomial argument; strict bridge proof uses local equality of amplitudes | `fixed_mate_amplitudes` explicitly audits this result |
+| Physical operator product corresponds to scalar recurrence | Direct Pauli expansion in manuscript | No Lean matrix-exponential equivalence theorem is claimed |
+| n=10 minimum, uniqueness at n=10 | Historical full-generation/filter archive and outputs; candidate independently checked | Full enumeration not repeated in release preparation, not Lean formalized |
+| Tree equivalence, rooted extension, even-cycle criterion and return coefficient | Complete mathematical arguments in manuscript; tree and Atlas regression | Not independently peer reviewed or Lean formalized |
+| Originality | Focused search of exact target, related papers, public repositories | No exhaustive priority guarantee; no claim classical graph pair is new |
 
-Intentionally excluded:
+**Do not expand the scope of the Lean project merely to make every appendix formal.** The existence theorem has an explicit audited dependency chain. Any further formalization should be additive, and its new audit must be recorded separately.
 
-- `IQP-CycleSpace-CircuitBridge-Append-v1.lean`: failed append-only bridge attempt; it contains namespace/interface mismatches and unclosed proof obligations.
-- Earlier strict-certificate candidates with `sorryAx`, unresolved goals, or failed `decide_cbv` checks.
-- Cycle-space v1, which used an incorrect parity test.
-- The local incremental build package as a purportedly working build; the local build had not yet completed.
-
-The old end-to-end candidate is retained only because it documents the earlier formalization chain. Its `native_decide`-generated trust dependency is stated explicitly in the README and formalization notes.
+The 48 classes in the figure refer to weight and exact coefficient rows, not distinct numerical probabilities at a chosen angle. The polynomial multiset criterion retains multiplicities and zeros. The results concern the specified graph-dependent equal-angle IQP circuit, not every IQP model or all quantum graph-isomorphism procedures.

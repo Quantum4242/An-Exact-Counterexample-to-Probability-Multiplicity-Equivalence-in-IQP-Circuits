@@ -1,0 +1,8 @@
+G: kernel=[0, 386, 1568, 1954]; 512 even outputs each have exactly 4 representatives
+H: kernel=[0, 644, 1312, 1956]; 512 even outputs each have exactly 4 representatives
+mate: permutation of 0..1023; Hamming weight preserved
+compressed cycle rows: all 1024 output labels match
+distinct (Hamming weight, coefficient row) classes: 48
+All exact-integer checks passed.
+integer recurrence rows: G/H agree with cycle-space rows for all 1024 outputs
+integer recurrence rows: G and H match under mate for all 1024 outputs

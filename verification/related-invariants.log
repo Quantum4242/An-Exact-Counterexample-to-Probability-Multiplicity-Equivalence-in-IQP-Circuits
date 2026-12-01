@@ -1,0 +1,4 @@
+PASS: both graph pairs have identical bivariate Ising polynomials.
+At tan(theta)=2, sector w=2, numerator 5120 over 5^7 occurs once for A and zero times for B.
+A: [(20, 3), (80, 4), (260, 4), (320, 3), (1040, 2), (1280, 3), (4160, 1), (5120, 1)]
+B: [(20, 3), (80, 2), (260, 4), (320, 4), (1040, 4), (1280, 2), (4160, 2)]
