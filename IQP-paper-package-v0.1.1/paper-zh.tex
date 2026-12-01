@@ -1,0 +1,244 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\hypersetup{hidelinks}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{IQP 电路中的概率重数碰撞}
+\fancyhead[R]{研究稿 v0.1.1}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\title{\vspace{-1.2em}\bfseries IQP 电路中非同构图的\\精确概率重数碰撞}
+\author{}
+\date{2026 年 12 月 1 日 \quad$\cdot$\quad 研究稿 v0.1.1}
+\begin{document}
+\maketitle
+\begin{center}\small AI 辅助研究稿；初步候选结果，尚未经同行评议；端到端 Lean 形式化尚未完成。\end{center}
+\begin{abstract}
+本文研究图相关即时量子多项式时间（IQP）电路所诱导的概率重数不变量。我们给出一对具体的非同构连通简单图，二者均有 10 个顶点和 11 条边；对任意实数电路角度以及任意 Hamming weight，两图相应权重分组内的输出概率多重集均相同。关键步骤是将电路振幅展开为含 12 个整数系数的齐次多项式，系数由具有指定奇度边界的边子集计数给出。概率进一步由一个精确整数分子向量表示。两图的循环空间维数均为 2，因此每个偶权输出恰有 4 个边子集原像。一个保持 Hamming weight 的 1024 项输出标签置换能够逐项匹配整数分子向量，从而得到对所有实数角度成立的恒等式，无需浮点采样。本文还给出将两图 IQP 分布化为独立边奇度边界模型的 Fourier 论证，并整理了已有的计算机辅助最小性证据。独立循环空间证书已在 Lean Web 中通过标准公理审计，但尚未接入完整的振幅—概率多重集证明链。因此，本文将结果定位为有精确整数证书支持的候选反例，而不宣称端到端形式化证明已经完成。
+\end{abstract}
+\noindent\textbf{关键词：} IQP 电路；图同构；概率重数；循环空间；精确整数证书。
+\section{引言与主要结果}
+Beasley 与 Montanaro 在图相关 IQP 电路中引入了按 Hamming weight 分组的单个输出概率重数不变量。其猜想 6.5 主张：对于任意一对非同构图，总存在某个 $\theta\in[0,\pi/2]$、某个 Hamming weight 和某个概率值，使两图对应的概率重数不同\cite{BeasleyMontanaro2026}。本文记录一对针对该普遍性主张的候选反例。
+
+对顶点数为 $n$ 的图 $G=(V,E)$，定义
+\[
+U_G(\theta)=\prod_{\{u,v\}\in E}\exp(i\theta X_uX_v),\qquad
+|\psi_G(\theta)\rangle=U_G(\theta)|0^n\rangle,
+\]
+以及
+\[
+P_G(x;\theta)=|\langle x|\psi_G(\theta)\rangle|^2,\qquad x\in\{0,1\}^n.
+\]
+由于各边门彼此对易，乘积顺序不影响定义。对 $w\in\{0,\ldots,n\}$，记
+\[
+\mathcal P_G^{(w)}(\theta)=
+\{\!\{P_G(x;\theta):x\in\{0,1\}^n,\ |x|=w\}\!\},
+\]
+其中双花括号表示保留重复次数的多重集。等价地，定义
+\[
+\mathcal M_G^{(w)}(r;\theta)
+=\#\{x\in\{0,1\}^n:|x|=w,\ P_G(x;\theta)=r\}.
+\]
+
+\begin{theorem}[有精确证书支持的候选反例]\label{thm:main}
+存在一对非同构连通简单图 $G,H$，二者均有 10 个顶点和 11 条边，并满足
+\[
+\mathcal P_G^{(w)}(\theta)=\mathcal P_H^{(w)}(\theta)
+\quad\text{对所有 }\theta\in\mathbb R
+\text{ 及 }w\in\{0,\ldots,10\}\text{ 均成立。}
+\]
+具体图对和精确整数证书见第~\ref{sec:graphs}--\ref{sec:certificate} 节。
+\end{theorem}
+
+该结论的角度范围强于猜想 6.5 所使用的区间：对所有实数 $\theta$ 相等，自然包含该猜想中的参数区间。需要明确结论的边界：本文并未声称两图带输出比特串标签的完整概率分布逐点相等；输出标签之间的匹配也不是顶点置换，更不是图同构。本文讨论的对象仅是各 Hamming weight 分组内的概率多重集。
+
+\section{IQP 概率的精确整数表示}
+对任意边 $e=\{u,v\}$，由于 $(X_uX_v)^2=I$，有
+\[
+e^{i\theta X_uX_v}=\cos\theta\,I+i\sin\theta\,X_uX_v.
+\]
+对边子集 $F\subseteq E$，令 $\partial F$ 表示子图 $(V,F)$ 中度数为奇数的顶点集合。展开各边门的乘积可得
+\[
+U_G(\theta)|0^n\rangle
+=\sum_{F\subseteq E}(i\sin\theta)^{|F|}
+(\cos\theta)^{|E|-|F|}\,|\partial F\rangle.
+\]
+令 $m=|E|$，并定义
+\[
+a_{G,x,j}=\#\{F\subseteq E:|F|=j,\ \partial F=x\},
+\qquad 0\le j\le m.
+\]
+于是
+\begin{equation}\label{eq:amp}
+A_G(x;\theta)=\langle x|U_G(\theta)|0^n\rangle
+=\sum_{j=0}^{m}a_{G,x,j}(i\sin\theta)^j(\cos\theta)^{m-j}.
+\end{equation}
+所有 $a_{G,x,j}$ 均为非负整数。将式~\eqref{eq:amp} 与其复共轭相乘，奇数总次数项相消，得到
+\begin{equation}\label{eq:prob}
+P_G(x;\theta)=\sum_{d=0}^{m}N_{G,x,d}\,
+\sin^{2d}\theta\,\cos^{2m-2d}\theta,
+\end{equation}
+其中
+\begin{equation}\label{eq:numerator}
+N_{G,x,d}=
+\sum_{\substack{0\le j,k\le m\\j+k=2d}}
+(-1)^{d+k}a_{G,x,j}a_{G,x,k}\in\mathbb Z.
+\end{equation}
+向量 $\mathbf N_{G,x}=(N_{G,x,0},\ldots,N_{G,x,m})$ 称为精确概率签名。若存在一个保持 Hamming weight 的双射 $\phi$，使得对每个输出 $x$ 都有 $\mathbf N_{G,x}=\mathbf N_{H,\phi(x)}$，则由式~\eqref{eq:prob} 立即得到
+\[
+P_G(x;\theta)=P_H(\phi(x);\theta)
+\quad\text{对所有实数 }\theta\text{ 成立。}
+\]
+因此，对所有角度成立的恒等式可化为有限个整数的比较。
+
+\section{反例图对}\label{sec:graphs}
+两图的顶点集均为 $\{0,\ldots,9\}$，且均为连通简单图。边集分别为
+\[
+\begin{aligned}
+E(G)=\{&(0,4),(5,6),(4,7),(1,8),(2,8),(7,8),\\
+      &(3,9),(5,9),(6,9),(7,9),(8,9)\},\\
+E(H)=\{&(0,4),(1,7),(5,7),(2,8),(3,8),(6,8),\\
+      &(4,9),(5,9),(6,9),(7,9),(8,9)\}.
+\end{aligned}
+\]
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{figures/graph-pair.pdf}
+\caption{两张连通十顶点图。每张图均由两个共享顶点 $9$ 的三角形及五条桥边构成。}
+\label{fig:pair}
+\end{figure}
+
+两图非同构。在 $G$ 中，两个三角形的顶点度数多重集分别为 $(2,2,5)$ 和 $(3,4,5)$；在 $H$ 中则分别为 $(2,3,5)$ 和 $(2,4,5)$。因此，$G$ 存在一个含两个二度顶点的三角形，而 $H$ 不存在。该性质在图同构下保持，故两图非同构。
+
+\section{循环空间压缩}\label{sec:cycle}
+对连通图，模二关联映射
+\[
+\partial:\mathbb F_2^E\longrightarrow\mathbb F_2^V
+\]
+的秩为 $|V|-1$，从而
+\[
+\dim\ker\partial=|E|-|V|+1=11-10+1=2.
+\]
+其像中的每个向量都具有偶数 Hamming weight。由于核空间有四个元素，每个偶权输出边界恰有四个边子集原像，而奇权输出没有原像。
+
+按照第~\ref{sec:graphs} 节所列边的顺序，两张三角形生成元对应的掩码为
+\[
+\begin{array}{c|ccc}
+ & C_1 & C_2 & C_1\mathbin{\oplus}C_2\\ \hline
+G&386&1568&1954\\
+H&644&1312&1956
+\end{array}
+\]
+因此，$G$ 与 $H$ 的循环空间掩码集合分别为
+$\{0,386,1568,1954\}$ 和 $\{0,644,1312,1956\}$。每个偶权输出纤维由此从全部 $2^{11}$ 个边子集压缩为四个代表。
+
+\section{精确签名匹配}\label{sec:certificate}
+对每张图，枚举 $2^{11}=2048$ 个边子集，并按奇度边界归类，即可得到系数 $a_{G,x,j}$。再由式~\eqref{eq:numerator} 得到每个输出标签对应的 12 维整数概率签名。下表列出每个 Hamming weight 分组中的不同签名数；该分组的输出标签数为 $\binom{10}{w}$。
+
+\begin{table}[ht]
+\centering
+\caption{各 Hamming weight 分组中的精确签名类别数。}
+\begin{tabular}{r|r|r}
+\toprule
+$w$ & 输出标签数 & 不同签名数\\
+\midrule
+0&1&1\\1&10&1\\2&45&9\\3&120&1\\4&210&13\\
+5&252&1\\6&210&12\\7&120&1\\8&45&7\\9&10&1\\10&1&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对每一对 $(w,\mathbf n)$，分别将 $G$ 与 $H$ 中具有 Hamming weight $w$、签名 $\mathbf n$ 的输出标签按整数大小排序，再逐项建立映射。所有类别的重数均相等，由此得到一个规范置换
+$\mathrm{mate}:\{0,\ldots,1023\}\to\{0,\ldots,1023\}$，满足
+\[
+|\mathrm{mate}(x)|=|x|,
+\qquad
+\mathbf N_{G,x}=\mathbf N_{H,\mathrm{mate}(x)}.
+\]
+将该规范映射的 1024 项像向量按紧凑 JSON 格式序列化，其 SHA-256 摘要为
+\[
+\texttt{2378765ccc44d0a1fd5d1b4e8e864f17134ba85017196912b268a8be69eda30a}.
+\]
+随稿验证脚本仅使用 Python 标准库，即可重新计算全部签名和该映射。总计得到 48 个不同的 $(w,\mathbf N)$ 类别。结合式~\eqref{eq:prob}，即可得到定理~\ref{thm:main} 中对所有角度成立的概率多重集恒等式；这一结论的有限计算环节以证书程序的正确性为前提。
+
+\section{结构性 Fourier 检查}
+这对图还具有一个结构解释。令 $\lambda=\sin^2\theta$，定义独立边边界模型
+\[
+C_G(x;\theta)=
+\sum_{\substack{F\subseteq E(G)\\\partial F=x}}
+\lambda^{|F|}(1-\lambda)^{|E|-|F|}.
+\]
+该模型等价于：每条边独立地以概率 $\lambda$ 被选中，输出所选子图的奇度顶点集合。
+
+\begin{lemma}[无偶圈经典化]
+若图中不存在偶长度简单环，则对任意实数 $\theta$，IQP 输出分布等于上述独立边边界模型。
+\end{lemma}
+\begin{proof}[证明思路]
+对 $S\subseteq V$，IQP 输出分布的 Fourier 系数为
+$\langle 0^n|U_G(\theta)^\dagger Z_S U_G(\theta)|0^n\rangle$。
+只有跨越割集 $\delta(S)$ 的边门不与 $Z_S$ 对易。展开这些门的共轭后，只有在所选边子集每个顶点度数均为偶数时，对应项才对期望有贡献。非空 Euler 子图必含一个圈；而割集对应二分图，其中所有圈均为偶圈。因此在无偶圈假设下，只有空边子集贡献，Fourier 系数为 $(\cos 2\theta)^{|\delta(S)|}$。独立边模型具有相同 Fourier 系数，因为 $1-2\lambda=\cos 2\theta$。所有 Fourier 系数相同，故两种分布相等。
+\end{proof}
+
+图~\ref{fig:pair} 中两张图的全部简单圈恰为两个三角形，因此该引理适用于二者。该观察给出了两张 IQP 分布的经典奇度边界表示。不过，两图在各权重分组内的概率多重集相等仍由前述精确签名匹配建立；经典化引理本身并不直接推出多重集恒等式。
+
+\section{计算机辅助最小性证据}
+归档的图搜索记录如下。
+
+\begin{table}[ht]
+\centering
+\caption{归档穷举搜索记录。以下属于计算机辅助结果，并非 Lean 定理。}
+\begin{tabular}{l|r|l}
+\toprule
+顶点数范围 & 无标号图数量 & 搜索结果\\
+\midrule
+$1\le n\le8$&13,598&未发现碰撞候选\\
+$n=9$&274,668&必要筛选后无候选\\
+$n=10$&12,005,168&仅一对无序图对通过筛选\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在 $n=10$ 的搜索中，共有 2,273,726 张图进入必要条件筛选。唯一幸存图对随后由 \url{verify10.py} 和 \url{independent10.py} 两套独立系数方法检查；归档记录显示两图的精确整数签名相同，每张图均有 48 种 $(w,\mathbf N)$ 类别，并在五个参数点完成 Gaussian 整数精确检查。这些结果支持十顶点最小性的判断，但搜索生成器及筛选流程尚未经过第三方独立审计。2026 年 12 月 1 日的 Python 复核没有重新运行 $n=9$ 与 $n=10$ 的完整 C++ 生成程序；相应搜索规模仍依据归档日志与哈希清单。
+
+\section{Lean 形式化与可复现性}
+Lean 开发包含电路振幅递推、整数系数数组、概率分子、实数概率求值及概率多重集陈述等模块。原端到端候选虽曾在 Lean Web 编译通过，但概率签名置换依赖额外信任公理 \texttt{native\_\allowbreak{}decide}，不符合严格验收标准。
+
+为避免直接逐行比较大型数组，随后开发了独立循环空间证书。循环空间声明（包括纤维与边界性质以及 \texttt{mate} 置换）已在 Lean Web 中运行，并通过 \texttt{\#print axioms} 审计；报告的依赖仅为 Lean 标准基线（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}；长度引理依赖 \texttt{propext} 与 \texttt{Classical.choice}）。但是，该证书尚未成功接入完整的电路振幅—概率多重集证明链，本地 Lean 4.36.0 构建也尚未完成。因此，本文不宣称最终的 \texttt{IQPFinal.counterexample} 已经得到完整内核验证。
+
+仓库包含源码模块、Python 验证脚本、图搜索归档日志、精确审计记录及 Lean Web 证据：
+\href{https://github.com/Quantum4242/An-Exact-Counterexample-to-Probability-Multiplicity-Equivalence-in-IQP-Circuits}{项目 GitHub 仓库}。
+随稿脚本 \url{verification/verify_iqp_paper_certificate.py} 可用精确整数运算独立复核有限系数证书。
+
+\section{结论与局限}
+这对图构成概率重数不变量普遍完备性猜想的一个具体候选反例。对所有角度成立的主张被化为有限个整数系数行的恒等式，而循环空间维数为 2 使该证书相当紧凑。现有精确计算与独立循环空间 Lean 证明提供了较强证据，但尚未形成完整衔接的 Lean 主定理，也尚未经过独立同行评议。
+
+以下三点必须区分：
+\begin{enumerate}[leftmargin=2em]
+\item 结论是各 Hamming weight 分组内的概率多重集相等，不是带标签的输出概率分布逐点相等。
+\item \texttt{mate} 仅为保持 Hamming weight 的输出标签置换，不是顶点置换，也不意味着两图同构。
+\item 十顶点最小性来自归档的计算机辅助穷举，不是 Lean 形式化证明。
+\end{enumerate}
+研究、代码及形式化流程的部分环节使用了 AI 辅助。仍需独立数学审查和第三方复现。
+
+\begin{thebibliography}{9}
+\bibitem{BeasleyMontanaro2026}
+S. Beasley and A. Montanaro，
+\emph{Testing graph isomorphism using simple quantum circuits}，
+arXiv:2610.19962v1 (2026)。
+\url{https://arxiv.org/abs/2610.19962}。
+\end{thebibliography}
+\end{document}

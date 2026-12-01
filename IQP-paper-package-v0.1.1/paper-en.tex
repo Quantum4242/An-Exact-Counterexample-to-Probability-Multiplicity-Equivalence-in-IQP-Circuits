@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\usepackage{newtxtext,newtxmath}
+\hypersetup{hidelinks}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Probability-multiplicity collision in IQP circuits}
+\fancyhead[R]{Research note v0.1.1}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{\vspace{-1.2em}\bfseries An Exact Probability-Multiplicity Collision\\
+for Nonisomorphic Graphs in IQP Circuits}
+\author{}
+\date{1 December 2026 \quad$\cdot$\quad Research note v0.1.1}
+\begin{document}
+\maketitle
+\begin{center}\small AI-assisted research manuscript; preliminary candidate result; not peer reviewed. The end-to-end Lean formalization is incomplete.\end{center}
+\begin{abstract}
+We study the probability-multiplicity invariant associated with graph-dependent instantaneous quantum polynomial-time (IQP) circuits. We give an explicit pair of nonisomorphic connected simple graphs on ten vertices and eleven edges for which, for every real circuit angle and every Hamming weight, the multisets of output probabilities within the corresponding Hamming-weight sectors coincide. The key reduction expands each circuit amplitude as a homogeneous polynomial with twelve integer coefficients, indexed by the number of selected edges whose odd-degree boundary equals the output string. The probability is then encoded by an exact integer numerator vector. Each graph has cycle-space dimension two, so every even-weight output has exactly four edge-subset representatives. A weight-preserving permutation of all 1024 output labels matches the integer numerator vectors exactly; the resulting identity is therefore valid for all real angles and does not rely on floating-point sampling. We also record a structural Fourier argument reducing the two circuits to independent-edge odd-boundary models, together with archived computer-assisted minimality evidence. The standalone cycle-space certificate has been checked in Lean Web, but its connection to the complete amplitude/probability-multiset theorem is not yet finished. The result is consequently presented as a reproducible, certificate-backed candidate counterexample rather than a completed end-to-end formal proof.
+\end{abstract}
+\noindent\textbf{Keywords:} IQP circuits; graph isomorphism; probability multiplicities; cycle spaces; exact integer certificates.
+\section{Introduction and main result}
+Beasley and Montanaro introduced a fine-grained graph invariant based on the multiplicities of individual output probabilities inside each Hamming-weight sector. Their Conjecture 6.5 proposes that every pair of nonisomorphic graphs can be distinguished by this invariant for some angle $\theta\in[0,\pi/2]$, some Hamming weight, and some probability value \cite{BeasleyMontanaro2026}. The present work records a candidate counterexample to that universal claim.
+
+For a graph $G=(V,E)$ with $|V|=n$, define
+\[
+U_G(\theta)=\prod_{\{u,v\}\in E}\exp(i\theta X_uX_v),\qquad
+|\psi_G(\theta)\rangle=U_G(\theta)|0^n\rangle,
+\]
+and
+\[
+P_G(x;\theta)=|\langle x|\psi_G(\theta)\rangle|^2,\qquad x\in\{0,1\}^n.
+\]
+The gates commute, so the order in the product is immaterial. For $w\in\{0,\ldots,n\}$, write
+\[
+\mathcal P_G^{(w)}(\theta)=
+\{\!\{P_G(x;\theta):x\in\{0,1\}^n,\ |x|=w\}\!\},
+\]
+where $\{\!\{\cdot\}\!\}$ denotes a multiset and therefore retains multiplicities. Equivalently,
+\[
+\mathcal M_G^{(w)}(r;\theta)
+=\#\{x\in\{0,1\}^n:|x|=w,\ P_G(x;\theta)=r\}.
+\]
+
+\begin{theorem}[Certificate-backed candidate counterexample]\label{thm:main}
+There are nonisomorphic connected simple graphs $G,H$ on ten vertices and eleven edges such that
+\[
+\mathcal P_G^{(w)}(\theta)=\mathcal P_H^{(w)}(\theta)
+\quad\text{for every }\theta\in\mathbb R
+\text{ and every }w\in\{0,\ldots,10\}.
+\]
+The explicit pair and the exact-integer certificate are given in Sections~\ref{sec:graphs}--\ref{sec:certificate}.
+\end{theorem}
+
+The statement is stronger in its angle range than the negation of Conjecture 6.5: equality for all real $\theta$ includes the interval used in that conjecture. It is important to delimit the conclusion. The full labelled distributions need not agree pointwise under the identity labelling, and the matching of output strings is not a vertex permutation or a graph isomorphism. The result concerns only probability multisets within Hamming-weight sectors.
+
+\section{Exact integer encoding of the IQP probabilities}
+For each edge $e=\{u,v\}$,
+\[
+e^{i\theta X_uX_v}=\cos\theta\,I+i\sin\theta\,X_uX_v,
+\]
+because $(X_uX_v)^2=I$. For an edge subset $F\subseteq E$, let $\partial F$ be the set of vertices of odd degree in the subgraph $(V,F)$. Expanding the product gives
+\[
+U_G(\theta)|0^n\rangle
+=\sum_{F\subseteq E}(i\sin\theta)^{|F|}
+(\cos\theta)^{|E|-|F|}\,|\partial F\rangle.
+\]
+Thus, for $m=|E|$, define
+\[
+a_{G,x,j}=\#\{F\subseteq E:|F|=j,\ \partial F=x\},
+\qquad 0\le j\le m.
+\]
+Then
+\begin{equation}\label{eq:amp}
+A_G(x;\theta)=\langle x|U_G(\theta)|0^n\rangle
+=\sum_{j=0}^{m}a_{G,x,j}(i\sin\theta)^j(\cos\theta)^{m-j}.
+\end{equation}
+All coefficients $a_{G,x,j}$ are nonnegative integers. On multiplying \eqref{eq:amp} by its complex conjugate, odd total powers cancel and one obtains
+\begin{equation}\label{eq:prob}
+P_G(x;\theta)=\sum_{d=0}^{m}N_{G,x,d}\,
+\sin^{2d}\theta\,\cos^{2m-2d}\theta,
+\end{equation}
+where
+\begin{equation}\label{eq:numerator}
+N_{G,x,d}=
+\sum_{\substack{0\le j,k\le m\\j+k=2d}}
+(-1)^{d+k}a_{G,x,j}a_{G,x,k}\in\mathbb Z.
+\end{equation}
+The vector $\mathbf N_{G,x}=(N_{G,x,0},\ldots,N_{G,x,m})$ is an exact probability signature. If a bijection $\phi:\{0,1\}^n\to\{0,1\}^n$ preserves Hamming weight and satisfies $\mathbf N_{G,x}=\mathbf N_{H,\phi(x)}$ for every $x$, then \eqref{eq:prob} gives
+\[
+P_G(x;\theta)=P_H(\phi(x);\theta)
+\quad\text{for every real }\theta.
+\]
+This reduces an all-angle identity to a finite integer comparison.
+
+\section{The graph pair}\label{sec:graphs}
+Both graphs have vertex set $\{0,\ldots,9\}$ and are connected and simple. Their edge sets are
+\[
+\begin{aligned}
+E(G)=\{&(0,4),(5,6),(4,7),(1,8),(2,8),(7,8),\\
+      &(3,9),(5,9),(6,9),(7,9),(8,9)\},\\
+E(H)=\{&(0,4),(1,7),(5,7),(2,8),(3,8),(6,8),\\
+      &(4,9),(5,9),(6,9),(7,9),(8,9)\}.
+\end{aligned}
+\]
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{figures/graph-pair.pdf}
+\caption{The two connected ten-vertex graphs. Each consists of two triangles sharing vertex $9$, together with five bridge edges.}
+\label{fig:pair}
+\end{figure}
+
+The graphs are nonisomorphic. In $G$, the two triangles have vertex-degree multisets $(2,2,5)$ and $(3,4,5)$. In $H$, they have degree multisets $(2,3,5)$ and $(2,4,5)$. Hence $G$ contains a triangle with two degree-two vertices, whereas $H$ contains no such triangle. This property is invariant under graph isomorphism.
+
+\section{Cycle-space compression}\label{sec:cycle}
+For a connected graph, the mod-two incidence map
+\[
+\partial:\mathbb F_2^E\longrightarrow\mathbb F_2^V
+\]
+has rank $|V|-1$. Consequently,
+\[
+\dim\ker\partial=|E|-|V|+1=11-10+1=2.
+\]
+Every vector in the image has even Hamming weight. Since the kernel has four elements, every even-weight output boundary has exactly four edge-subset representatives, while every odd-weight output has none.
+
+Using the edge orders displayed in Section~\ref{sec:graphs}, the two triangle generators give the following bit masks:
+\[
+\begin{array}{c|ccc}
+ & C_1 & C_2 & C_1\mathbin{\oplus}C_2\\ \hline
+G&386&1568&1954\\
+H&644&1312&1956
+\end{array}
+\]
+Thus the cycle-space kernels are $\{0,386,1568,1954\}$ and
+$\{0,644,1312,1956\}$, respectively. This reduces each of the 512 even-weight output fibres from a search over all $2^{11}$ edge subsets to four representatives.
+
+\section{Exact signature matching}\label{sec:certificate}
+For each graph, the coefficients $a_{G,x,j}$ can be computed by enumerating the $2^{11}=2048$ edge subsets and grouping them by their odd-degree boundary. Formula~\eqref{eq:numerator} then gives twelve integer entries for each output label. The following table records the number of distinct signatures within each Hamming-weight sector. The number of output labels is $\binom{10}{w}$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact signature-class counts by Hamming weight.}
+\begin{tabular}{r|r|r}
+\toprule
+$w$ & Number of labels & Distinct signatures\\
+\midrule
+0&1&1\\1&10&1\\2&45&9\\3&120&1\\4&210&13\\
+5&252&1\\6&210&12\\7&120&1\\8&45&7\\9&10&1\\10&1&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each pair $(w,\mathbf n)$, sort the output labels of $G$ with Hamming weight $w$ and signature $\mathbf n$ in increasing integer order; do the same for $H$; map the first list to the second term by term. The exact counts agree in every class. This defines a canonical permutation
+$\mathrm{mate}:\{0,\ldots,1023\}\to\{0,\ldots,1023\}$ satisfying
+\[
+|\mathrm{mate}(x)|=|x|,
+\qquad
+\mathbf N_{G,x}=\mathbf N_{H,\mathrm{mate}(x)}.
+\]
+The SHA-256 digest of the 1024-entry image vector of this canonical map, serialized as compact JSON, is
+\[
+\texttt{2378765ccc44d0a1fd5d1b4e8e864f17134ba85017196912b268a8be69eda30a}.
+\]
+The included verification script recomputes the signatures and this map using only the Python standard library. It reports 48 distinct $(w,\mathbf N)$ classes in total. Combining the matching identity with \eqref{eq:prob} proves the all-angle probability-multiset identity in Theorem~\ref{thm:main}, conditional only on the correctness of the finite certificate computation.
+
+\section{A structural Fourier check}
+The graph pair admits an additional structural interpretation. Let $\lambda=\sin^2\theta$, and define the independent-edge boundary model
+\[
+C_G(x;\theta)=
+\sum_{\substack{F\subseteq E(G)\\\partial F=x}}
+\lambda^{|F|}(1-\lambda)^{|E|-|F|}.
+\]
+This is the distribution obtained by selecting each edge independently with probability $\lambda$ and outputting the odd-degree boundary.
+
+\begin{lemma}[No-even-cycle classicalization]
+If a graph has no even-length simple cycle, then its IQP output distribution equals the independent-edge boundary model for every real $\theta$.
+\end{lemma}
+\begin{proof}[Proof sketch]
+For $S\subseteq V$, the Fourier coefficient of the IQP output law is
+$\langle 0^n|U_G(\theta)^\dagger Z_S U_G(\theta)|0^n\rangle$.
+Only gates on the cut $\delta(S)$ fail to commute with $Z_S$. Expanding their conjugation produces terms indexed by edge subsets of the cut; a term contributes to the expectation only when the selected edges have even degree at every vertex. Such a nonempty Eulerian subgraph contains a cycle. Since a cut is bipartite, every cycle in it is even. Under the hypothesis, only the empty subset contributes, leaving $(\cos 2\theta)^{|\delta(S)|}$. The independent-edge model has the same Fourier coefficient because $1-2\lambda=\cos 2\theta$. Equality of all Fourier coefficients proves the claim.
+\end{proof}
+
+Each graph in Figure~\ref{fig:pair} has exactly two simple cycles, both triangles, so the lemma applies to both. This observation gives a classical odd-boundary representation of the two distributions. The equality of their within-weight probability multisets, however, is established by the exact signature matching above; it does not follow from the classicalization lemma alone.
+
+\section{Computer-assisted minimality evidence}
+The archived graph search reports the following coverage.
+
+\begin{table}[ht]
+\centering
+\caption{Archived exhaustive-search record. These are computational results, not Lean theorems.}
+\begin{tabular}{l|r|l}
+\toprule
+Vertex range & Unlabelled graphs & Search outcome\\
+\midrule
+$1\le n\le8$&13,598&No collision candidate\\
+$n=9$&274,668&No screened candidate\\
+$n=10$&12,005,168&One unordered pair survives the filter\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n=10$, 2,273,726 graphs entered the necessary-condition filter. The surviving pair was checked by two independent coefficient methods (\texttt{verify10.py} and \texttt{independent10.py}); the archive records equality of the exact integer signatures, 48 distinct $(w,\mathbf N)$ classes in each graph, and exact Gaussian-integer checks at five parameter values. These checks support the candidate's minimality, but the exhaustive search and its filtering pipeline have not been independently audited by a third party. The full C++ generation for $n=9$ and $n=10$ was not rerun in the 1 December 2026 Python rerun; the archived logs and hashes are the evidence for those search counts.
+
+\section{Lean formalization and reproducibility}
+The Lean development contains a circuit-semantics chain for amplitude recurrences, coefficient arrays, probability numerators, real probability evaluation, and probability-multiset statements. The original end-to-end candidate compiled in Lean Web, but the final probability-signature permutation depended on a \texttt{native\_decide}-generated trust axiom. It therefore does not meet the project's strict acceptance criterion.
+
+A separate cycle-space certificate was developed to avoid the large direct row comparison. The standalone cycle-space declarations, including the fibre and boundary facts and the \texttt{mate} permutation, were checked in Lean Web with \texttt{\#print axioms}; the reported dependencies were the standard Lean baseline (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, with the length lemma using \texttt{propext} and \texttt{Classical.choice}). However, this certificate has not yet been successfully connected to the complete circuit-amplitude/probability-multiset chain. The local Lean 4.36.0 build is also unfinished. Accordingly, this manuscript does not claim a fully kernel-checked proof of \texttt{IQPFinal.counterexample}.
+
+The repository contains the source modules, Python verification scripts, archived graph-search logs, exact audit records, and the Lean Web evidence:
+\href{https://github.com/Quantum4242/An-Exact-Counterexample-to-Probability-Multiplicity-Equivalence-in-IQP-Circuits}{Project GitHub repository}.
+The included script \url{verification/verify_iqp_paper_certificate.py} independently recomputes the finite coefficient certificate with exact integer arithmetic.
+
+\section{Conclusion and limitations}
+The graph pair provides a concrete candidate counterexample to the universality of the probability-multiplicity invariant in Conjecture 6.5. The all-angle claim is reduced to a finite identity among integer coefficient rows, and the cycle-space dimension two makes that identity particularly compact. The available exact computations and standalone Lean cycle-space proofs are substantial evidence, but they do not yet amount to a fully integrated Lean proof or an independent peer-reviewed verification.
+
+Three distinctions should be kept explicit:
+\begin{enumerate}[leftmargin=2em]
+\item The result is equality of probability multisets within each Hamming-weight sector, not equality of the labelled output distributions.
+\item The \texttt{mate} map permutes output labels while preserving Hamming weight; it is not a vertex permutation and does not make the graphs isomorphic.
+\item The claim of ten-vertex minimality is based on archived computer-assisted exhaustive search, not on a formal proof in Lean.
+\end{enumerate}
+AI assistance was used in parts of the research, coding, and formalization workflow. Independent mathematical review and third-party reproduction remain necessary.
+
+\begin{thebibliography}{9}
+\bibitem{BeasleyMontanaro2026}
+S. Beasley and A. Montanaro,
+\emph{Testing graph isomorphism using simple quantum circuits},
+arXiv:2610.19962v1 (2026).
+\url{https://arxiv.org/abs/2610.19962}.
+\end{thebibliography}
+\end{document}

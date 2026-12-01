@@ -1,0 +1,165 @@
+{
+  "graphs": {
+    "G_edges": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "H_edges": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ]
+    ]
+  },
+  "cycle_space_kernel_masks": {
+    "G": [
+      0,
+      386,
+      1568,
+      1954
+    ],
+    "H": [
+      0,
+      644,
+      1312,
+      1956
+    ]
+  },
+  "signature_counts_by_weight": {
+    "0": {
+      "outputs": 1,
+      "distinct_signatures": 1
+    },
+    "1": {
+      "outputs": 10,
+      "distinct_signatures": 1
+    },
+    "2": {
+      "outputs": 45,
+      "distinct_signatures": 9
+    },
+    "3": {
+      "outputs": 120,
+      "distinct_signatures": 1
+    },
+    "4": {
+      "outputs": 210,
+      "distinct_signatures": 13
+    },
+    "5": {
+      "outputs": 252,
+      "distinct_signatures": 1
+    },
+    "6": {
+      "outputs": 210,
+      "distinct_signatures": 12
+    },
+    "7": {
+      "outputs": 120,
+      "distinct_signatures": 1
+    },
+    "8": {
+      "outputs": 45,
+      "distinct_signatures": 7
+    },
+    "9": {
+      "outputs": 10,
+      "distinct_signatures": 1
+    },
+    "10": {
+      "outputs": 1,
+      "distinct_signatures": 1
+    }
+  },
+  "total_distinct_weight_signature_classes": 48,
+  "canonical_mate_sha256": "2378765ccc44d0a1fd5d1b4e8e864f17134ba85017196912b268a8be69eda30a",
+  "checks": {
+    "connected": true,
+    "nonisomorphic_triangle_degree_profiles": true,
+    "all_even_outputs_have_four_preimages": true,
+    "all_odd_outputs_have_zero_preimages": true,
+    "all_1024_labels_match_exact_probability_numerator_rows": true
+  }
+}
