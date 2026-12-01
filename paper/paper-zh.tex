@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{Liberation Serif}
+\setCJKmainfont[AutoFakeSlant=0.15]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,xcolor,hyperref}
+\definecolor{linkink}{HTML}{16536B}
+\hypersetup{colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,pdfauthor={王嘉树},pdftitle={IQP 量子线路可区分性猜想的精确反例}}
+\graphicspath{{../figures/}{figures/}}
+\setlength{\parindent}{2em}\setlength{\parskip}{0.35em}\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{定理}\newtheorem{proposition}{命题}
+\renewcommand{\abstractname}{摘要}\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}\renewcommand{\refname}{参考文献}\renewcommand{\proofname}{证明}
+\newcommand{\F}{\mathbb F_2}\newcommand{\wt}{\operatorname{wt}}\newcommand{\multiset}[1]{\left\{\!\left\{#1\right\}\!\right\}}
+\title{\vspace{-1cm}\bfseries IQP 量子线路可区分性猜想的精确反例\\[0.4em]\large 循环空间恒等式与 Lean 4 内核验证}
+\author{王嘉树（Jiashu Wang）}\date{2026年12月1日}
+\begin{document}\maketitle\vspace{-1em}
+\begin{abstract}
+Beasley 和 Montanaro 猜想，等角瞬时量子多项式时间（IQP）线路的输出概率在各汉明重量层内的重数，可以区分任意两张非同构图。本文给出一对具有十个顶点、十一条边的连通简单图，它们在所有实数线路角度下均具有相同的概率多重集。更强的是，存在同一个保持汉明重量的输出置换，使两图的复振幅函数逐项相等。两图的循环空间均为二维；基于两个三角形和五条桥边的生成函数恒等式可以不依赖数值采样证明该碰撞。Lean 4 的独立证书通过内核检查整数递推，证明反例的连通性、非同构性以及固定振幅置换，公理审计仅含标准逻辑公理。本文进一步刻画树图上的相应不变量，证明有根图附接保持性质，并给出最短偶环控制量子输出相对于独立随机边翻转模型的首个偏离项。归档穷举计算支持十顶点最小性及该阶数上的唯一性，这与形式化存在性定理分别论证。
+\end{abstract}
+\section{原猜想与具体反例}
+Beasley 和 Montanaro~\cite{BM} 在定义 2.4 中，对连通简单图 $G=(V,E)$、$|V|=n$ 定义量子态
+\begin{equation}
+ |\psi_G(\theta)\rangle=\prod_{\{u,v\}\in E}e^{i\theta X_uX_v}|0^n\rangle,\qquad P_G(x;\theta)=|\langle x|\psi_G(\theta)\rangle|^2.
+\end{equation}
+这些量子门两两对易。其定义 6.2 统计汉明重量为 $w$ 的比特串具有指定概率的重数，等价于概率多重集
+\begin{equation}
+ \mathcal P_G^{(w)}(\theta)=\multiset{P_G(x;\theta):x\in\F^n,\ \wt(x)=w}.
+\end{equation}
+原文猜想 6.5 认为，对于任何一对非同构图，总存在 $[0,\pi/2]$ 内的角度使某个重量层的多重集不同。本文的反例保留零概率和全部重复值。
+\begin{theorem}\label{thm:main}
+令 $V=\{0,\ldots,9\}$，两图的边集分别为
+\begin{align*}
+ E_G&=\{04,56,47,18,28,78,39,59,69,79,89\},\\
+ E_H&=\{04,17,57,28,38,68,49,59,69,79,89\},
+\end{align*}
+其中 $uv$ 表示无序边 $\{u,v\}$。两图均为连通简单图，且不同构。存在一个保持重量的双射 $\phi:\F^{10}\to\F^{10}$，使得对任意 $x$ 与任意 $\theta\in\mathbb R$，
+\begin{equation}\label{eq:ampmatch}
+ \langle x|\psi_G(\theta)\rangle=\langle\phi(x)|\psi_H(\theta)\rangle.
+\end{equation}
+特别地，对所有 $w,\theta$，均有 $\mathcal P_G^{(w)}(\theta)=\mathcal P_H^{(w)}(\theta)$，从而否定猜想 6.5。
+\end{theorem}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{graph-pair.pdf}
+\caption{实际反例图。两图的两个三角形均共享顶点 9，其余五条边为桥边。仅 $G$ 含有一个三角形，其中两个顶点的度为 2。图中顶点标签与边列表严格一致。}\label{fig:graphs}\end{figure}
+从图~\ref{fig:graphs} 可以看出，每个顶点均可到达顶点 9，边列表中没有自环与重复边。$G$ 的两个三角形的顶点度数组合为 $(2,2,5)$ 与 $(3,4,5)$，$H$ 的则为 $(2,3,5)$ 与 $(2,4,5)$。图同构保持三角形及顶点度数，因此两图不同构。
+\section{边界映射与振幅多项式}\label{sec:boundary}
+对边子集 $S\subseteq E$，用 $\partial S\in\F^n$ 表示其中奇度顶点的指示向量，定义
+\[
+ a_G(x,k)=\#\{S\subseteq E:\partial S=x,\ |S|=k\}.
+\]
+由 $(X_uX_v)^2=I$，每个量子门等于 $cI+isX_uX_v$，其中 $c=\cos\theta$、$s=\sin\theta$。展开乘积得到齐次振幅公式（$m=|E|$）：
+\begin{equation}\label{eq:amplitude}
+ A_G(x;c,s)=\sum_{k=0}^m a_G(x,k)(is)^k c^{m-k}.
+\end{equation}
+该式也适用于 $c=0$。如果所有整数系数行在同一保重量双射下匹配，则式~\eqref{eq:ampmatch} 成立。对于连通图，二元关联映射的秩为 $n-1$：任意顶点到固定根的路径产生两点边界，张成偶重量子空间。映射的核为循环空间。两张反例图的循环空间维数均为 $11-10+1=2$，由两个三角形生成；每个偶重量边界恰有四个原像，奇重量边界没有原像。
+\section{解析生成函数恒等式}\label{sec:identity}
+选择五条桥边的任意子集，并用 $(a,b)$、$(c,d)$ 分别记录两个三角形的非中心顶点的边界比特。每个三角形对中心顶点的贡献为这两个比特的异或。四个比特确定两个三角形的边子集模完整三角形的等价类。设 $q=\mathbf1_{(a,b)\ne(0,0)}+\mathbf1_{(c,d)\ne(0,0)}$，$b_0$ 为选取的桥边数。对应完整边界纤维的边数多项式为
+\begin{equation}\label{eq:fiberpoly}
+ R_{b_0,q}(r)=r^{b_0}(1+r^3)^{2-q}(r+r^2)^q.
+\end{equation}
+零边界三角形对应大小为 0、3 的两个子集，非零边界三角形对应大小为 1、2 的两个子集。每个桥边子集及四个三角形比特唯一确定一个偶重量输出：若两种选择具有相同边界，它们的差必在循环空间内，而循环不包含桥边，且每个完整三角形的边界为零。共有 $2^5 2^4=512$ 种选择，恰好覆盖全部偶重量输出。
+
+下面统计具有给定 $(w,b_0,q)$ 的输出数，分别以 $z,u,v$ 标记这三个统计量。顶点的输入三角形比特为 $j\in\{0,1\}$，若其外部树附件分别为空、单叶、双叶或两边链，则记贡献因子为 $Z_j,L_j,D_j,C_j$。因子统计根顶点与附件顶点的总重量以及选中的桥边数。枚举最多四种桥边选择得到
+\begin{equation}\label{eq:branches}
+\begin{array}{c|ll}
+ &j=0&j=1\\\midrule
+ Z&1&z\\
+ L&1+uz^2&z(1+u)\\
+ D&1+(2u+u^2)z^2&z(1+2u)+u^2z^3\\
+ C&1+(2u+u^2)z^2&z(1+u+u^2)+uz^3.
+\end{array}
+\end{equation}
+例如两边链的选择比特为 $e,f$ 时，外侧两顶点的比特为 $e\oplus f,f$，根比特为 $j\oplus e$，由此得到 $C$ 行。注意 $D_0=C_0$。
+
+$G$ 的非中心顶点对为 $(5,6)$、$(7,8)$，链附接于 7，双叶附接于 8，单叶附接于 9。$H$ 的非中心顶点对为 $(5,7)$、$(6,8)$，单叶附接于 7，双叶附接于 8，链附接于 9。令 $p=a\oplus b\oplus c\oplus d$，得到
+\begin{align}
+ F_G(z,u,v)&=\sum_{a,b,c,d\in\{0,1\}}v^q Z_aZ_b C_cD_dL_p,\\
+ F_H(z,u,v)&=\sum_{a,b,c,d\in\{0,1\}}v^q Z_aL_b Z_cD_dC_p.
+\end{align}
+展开十六项，按 $v$ 的幂次合并并利用 $D_0=C_0$，可得
+\begin{align}
+ F_G-F_H&=v(1-v)C_0 B,\\
+ B&=C_0L_0z^2+C_0L_1z-2C_1L_0z-D_1L_0z+D_1L_1\\
+  &=zL_0(zC_0-2C_1-D_1)+L_1(zC_0+D_1).
+\end{align}
+各附件多项式满足
+\[
+ zC_0-2C_1-D_1=-2z(1+u)^2,\qquad zC_0+D_1=2L_0L_1.
+\]
+由 $L_1=z(1+u)$，立即得到 $B=0$，即
+\begin{equation}\boxed{F_G(z,u,v)=F_H(z,u,v).}\label{eq:identity}\end{equation}
+因此，对每个三元组 $(w,b_0,q)$，两图的偶重量输出数完全一致，并由式~\eqref{eq:fiberpoly} 确定相同的完整系数行。在每个三元组内任意配对，奇重量输出则按重量任意配对，即得到与角度无关的双射。结合式~\eqref{eq:amplitude}，定理~\ref{thm:main} 得证。式~\eqref{eq:identity} 可用 \texttt{code/analytic\_identity.py} 精确符号复算，并已与直接边子集枚举交叉检查。
+\section{精确有限证书与形式化验证}
+对于偶重量输出，纤维中四个边子集大小的有序四元组 $\boldsymbol\ell$ 决定完整系数行。表~\ref{tab:cert} 给出各四元组的重数。奇重量层的系数行均为零，其重数为 $\binom{10}{w}$。两图共具有 48 类 $(w,\text{系数行})$，总重数为 1024；这不意味着在某个特定角度下恰有 48 个不同数值概率。
+\begin{table}[htbp]\centering\small\input{certificate-table.tex}
+\caption{完整偶重量层的大小四元组证书，两图完全一致。每项为排序后的四元组及其重数 $N$，\texttt{a}、\texttt{b} 分别表示 10、11。五个奇重量层各包含一类零系数行。}\label{tab:cert}\end{table}
+独立 Python 检查器 \texttt{code/certificate.py} 对每张图仅枚举 2048 个边子集，使用整数异或与比特计数比较完整多重集，并在每类中按标签排序产生固定匹配。Lean 使用独立归档的匹配列表与递推式
+\[
+ a_{j+1}(x,k)=a_j(x,k)+\begin{cases}a_j(x\oplus m_e,k-1)&k>0,\\0&k=0,\end{cases}
+\]
+其中 $m_e$ 是下一条边的端点掩码，初值为 $a_0(x,k)=\mathbf1_{x=k=0}$。打包表由外部程序生成，但每步整数递推均由 Lean 内核逐项验证。归纳定理 \texttt{graph\_hom} 将齐次多项式与复振幅递推联系起来；固定输出匹配给出重量—概率对的排列，筛选与投影保持该排列及重复值。
+\begin{table}[htbp]\centering\small
+\begin{tabular}{p{0.30\linewidth}p{0.63\linewidth}}\toprule
+验证对象 & Lean 声明或模块 \\\midrule
+精确边界纤维 & \texttt{exact\_fibers\_G}, \texttt{exact\_fibers\_H} \\
+整数递推行 & \texttt{recurrence\_matches\_cycle\_G/H} \\
+配对与振幅计算 & \texttt{mate\_perm}, \texttt{cycle\_matched\_output}, \texttt{graph\_hom} \\
+概率多重集 & \texttt{IQPFinal.circuit\_group\_perm} \\
+固定振幅置换 & \texttt{IQPFinal.fixed\_mate\_amplitudes} \\
+连通反例 & \texttt{IQPFinal.connected\_counterexample} \\\bottomrule
+\end{tabular}\caption{形式化证书的主要组成。}\label{tab:lean}\end{table}
+归档构建使用 Lean 4.36.0 与固定版本的 Mathlib。原始构建及增量构建的记录位于 \texttt{lean/verification/}。增量证明加入了 \texttt{connected\_G}、\texttt{connected\_H}、\texttt{circuitAmplitude\_match}、\texttt{fixed\_mate\_amplitudes} 和 \texttt{connected\_counterexample}。连通性证明采用 Mathlib 的 \texttt{SimpleGraph.Connected}，每个顶点均可在至多三步内到达顶点 9。固定置换定理证明配对列表为全部 1024 个标签的排列，且对任意实数 $c,s$ 保持重量与复振幅。独立运行 \texttt{Audit.lean} 后，两个最终定理及固定置换定理的依赖均只有 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。形式化线路采用标量振幅递推，与 Pauli 算符乘积的对应关系由第~\ref{sec:boundary} 节推导；第~\ref{sec:identity} 节的生成函数恒等式为独立数学证明。
+\begin{figure}[htbp]\centering\includegraphics[width=.68\linewidth]{coefficient-certificate.pdf}
+\caption{共同整数系数直方图：全部 11 个重量层共 48 类，右侧标注重数。颜色编码精确整数系数，而非概率或数值误差。}\label{fig:certificate}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{sector-probabilities.pdf}
+\caption{由共同精确多项式求值所得各偶汉明重量层的总概率。曲线用于说明恒等关系，证明不依赖角度采样。}\label{fig:sectors}\end{figure}
+\section{与 Ising 图不变量的关系}
+二元 Ising 多项式是经典图不变量~\cite{AM,Vinci,Izquierdo}。以割集记号表示（相对于自旋能量定义仅有单项式及变量变换），可写为
+\[
+ Z_G(t,y)=\sum_{s\in\F^n}t^{\wt(s)}y^{\operatorname{cut}_G(s)},
+\]
+其中 $\operatorname{cut}_G(s)$ 为端点比特不同的边数。定理~\ref{thm:main} 中的两图也具有相同的 $Z_G$。对于边数相同的图，Walsh 表示给出
+\begin{multline*}
+ \sum_x z^{\wt(x)}A_G(x;\cos\theta,\sin\theta)\\
+ =2^{-n}\sum_s e^{i\theta(m-2\operatorname{cut}_G(s))}(1+z)^{n-\wt(s)}(1-z)^{\wt(s)}.
+\end{multline*}
+全角度的保重量振幅匹配使左侧相同。不同割边数对应不同 Fourier 频率。在固定频率下，多项式 $(1+z)^{n-j}(1-z)^j$ 线性无关：除以 $(1+z)^n$ 并置 $t=(1-z)/(1+z)$ 即可看出。因此两图的二元割集—重量枚举多项式相等。该推论针对振幅匹配，并不将其扩展到任意概率重数匹配。
+
+反之，经典 Ising 多项式相同不保证一般图的 IQP 概率重数相同。例如以下两张七顶点图：
+\[
+ A=\{01,04,12,14,23,36,45\},\quad B=\{04,12,13,14,25,26,56\}.
+\]
+直接枚举其 128 个自旋配置可得相同割集—重量多项式。取 $\tan\theta=2$，输出概率的分子为 $|\sum_k a(x,k)(2i)^k|^2$，分母为 $5^7$。在 $w=2$ 层，分子 5120 在 $A$ 中出现一次，在 $B$ 中不出现。程序 \texttt{code/related\_invariants.py} 精确验证这两项事实。可见经典 Ising 碰撞本身不足以否定一般图上的 IQP 猜想。
+
+既有工作包含小阶数 co-Ising 图的搜索与实例~\cite{AM,Vinci,Izquierdo,Markstrom}。本文不主张作为经典 co-Ising 实例的底层图对具有发现优先权，重点是全角度 IQP 碰撞、显式的三角形—桥边恒等式以及形式化证书。相关文献检索记录保存在配套仓库中；尚未将该图对与某个既有 co-Ising 目录条目确切对应。
+\subsection{精确多项式判据}
+概率不变量弱于振幅行匹配，但同样具有有限判据。令 $t=\tan\theta$、$z=t^2$，定义
+\[
+ Q_{G,x}(z)=\left|\sum_{k=0}^{m} a_G(x,k)(it)^k\right|^2.
+\]
+$t$ 的奇次项相消，因此 $Q_{G,x}\in\mathbb Z[z]$。当 $\cos\theta\ne0$ 时，概率为 $Q_{G,x}(z)/(1+z)^m$。若两图所有角度下的概率多重集相同，则边数必相同：唯一的重量零输出满足 $P_G(0;\theta)=1-m\theta^2+O(\theta^4)$，因为简单图中不存在大小为 1 或 2 的非空零边界边子集。对于相同的 $n,m$，全角度多重集相等当且仅当每个重量层的 $Q_{G,x}$ 多项式多重集相等。事实上，选择正实数 $z$ 避开两表中所有不同多项式之差的有限零点集合，则求值在其并集上为单射。反向推论由求值得到，连续性涵盖 $\theta=\pi/2$。该判据构成精确搜索的数学基础。
+\subsection{树图与 Ising 多项式}
+树图的边界映射为单射，故 $P_G(\partial S;\theta)=s^{2|S|}c^{2(m-|S|)}$。记
+\[
+ W_G(x,y)=\sum_{S\subseteq E}x^{\wt(\partial S)}y^{|S|}.
+\]
+对于任意图，将 $x^{\wt(b)}$ 作二元 Fourier 展开并对边子集求和，得到
+\begin{equation}
+ W_G(x,y)=\frac{(1+x)^n(1+y)^m}{2^n}Z_G\!\left(\frac{1-x}{1+x},\frac{1-y}{1+y}\right).
+\end{equation}
+清除分母后这是多项式恒等式，变量的有理变换可逆。对同阶树图，$W_G=W_H$ 蕴含每个重量层的概率多重集相等（包括零概率），因为每个边子集对应一个输出。反之，全角度的汉明重量分布相等也蕴含 $W_G=W_H$：各重量层的总概率是函数 $p^k(1-p)^{m-k}$（$p=\sin^2\theta$）的线性组合，在 $0<p<1$ 除以 $(1-p)^m$ 后，线性无关性化为 $p/(1-p)$ 的各幂次线性无关。因此，同阶树图上，完整角度族的 Ising 多项式、汉明重量分布和概率重数不变量具有相同判别能力。Andr\'en 与 Markstr\"om~\cite{AM} 已发现的十一顶点 Ising 等价树由此构成树图反例；本文不主张其经典发现的原创性。十顶点构造的阶数更小，并在存在环的情况下实现了振幅匹配。
+\section{偶环与干涉的精确判据}
+IQP 与 Ising/Tutte 多项式的联系已有研究~\cite{Mann}。这里用它解释反例图的物理性质。比较 $P_G$ 与经典分布 $P_{\mathrm{cl}}$：后者令每条边以概率 $\sin^2\theta$ 独立被选取，然后输出选中边集的奇度边界。以下结果只刻画这一特定模型，并不涉及所有经典高效模拟算法。
+\begin{theorem}\label{thm:cycles}
+对任意有限简单无向图，量子分布 $P_G(\cdot;\theta)$ 与经典分布 $P_{\mathrm{cl}}(\cdot;\theta)$ 对所有实数角度相等，当且仅当图不含简单偶环。若最短偶环长度为 $2r$，具有该长度的无向简单环数量为 $N_{2r}$，则
+\[
+ P_G(0;\theta)-P_{\mathrm{cl}}(0;\theta)=2(-1)^rN_{2r}\theta^{2r}+O(\theta^{2r+2}),\quad\theta\to0.
+\]
+\end{theorem}
+\begin{proof}
+对顶点子集 $T$ 定义 Fourier 特征函数
+\[\widehat P(T)=\sum_x(-1)^{\sum_{u\in T}x_u}P(x).\]
+以 $Z_T=\prod_{u\in T}Z_u$ 共轭，恰好反转割集 $\delta(T)$ 上对易量子门的角度符号，故期望值化为割集上角度为 $-2\theta$ 的乘积。割集构成二分图，所有保留下来的零边界边子集大小为偶数，符号不受将 $-2\theta$ 换为 $2\theta$ 的影响。由式~\eqref{eq:amplitude}，
+\begin{equation}\label{eq:cut}
+ \widehat P_G(T)=\sum_{S\subseteq\delta(T),\,\partial S=0}(i\sin 2\theta)^{|S|}(\cos 2\theta)^{|\delta(T)|-|S|}.
+\end{equation}
+经典特征函数恰为其中空子集项 $(\cos 2\theta)^{|\delta(T)|}$。割集的非空偶度子图可以分解为边不重合的简单偶环。因此，无偶环时，求和只剩空子集项，Fourier 逆变换给出完整分布相等。
+
+反之，最短偶环长为 $2r$ 时，式~\eqref{eq:cut} 中非空项关于 $\theta$ 的最低次数为 $2r$。次数恰为 $2r$ 的项正对应完全位于该割集中的简单 $2r$ 环，每项系数为 $(-1)^r2^{2r}$。一个指定的 $2r$ 环恰位于 $2^{n-2r+1}$ 个由顶点子集确定的割集中（环上两种交替比特分配，其余任意）。零输出的 Fourier 逆变换等于全部 $2^n$ 个特征函数的平均值。最低阶系数求和得到 $2(-1)^r N_{2r}$，其余项为至少 $2r+2$ 次的偶次项。该系数非零，故不可能所有角度的分布均相等。
+\end{proof}
+两张反例图的两个三角形并不产生偶环。虽然每个偶重量振幅有多个边子集的相干贡献，其最终概率仍等于独立翻转模型。NetworkX 图谱中的 1253 张图（含空图）已作独立精确回归验证：181 张无偶环、1072 张含偶环，均符合判据及相应首项系数（\texttt{code/even\_cycle\_audit.py}）。该定理的证明是解析的，不是对这些计算结果的归纳。纯偶环 $C_{2r}$ 的完整返回概率差为 $2(-1)^r(\sin\theta\cos\theta)^{2r}$，如图~\ref{fig:interference} 所示。
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{cycle-interference.pdf}
+\caption{长度 4 至 10 的偶环的精确返回概率差。奇环的差恒为零。符号交替与原点处的首项次数由定理~\ref{thm:cycles} 确定。}\label{fig:interference}\end{figure}
+\section{无穷反例族}
+令 $R$ 为任意固定的连通有根简单图，$G\circ R$ 表示将 $R$ 的一个副本的根与 $G$ 的每个顶点分别重合，其余顶点彼此不交。
+\begin{proposition}\label{prop:graft}
+若同阶图 $G,H$ 在所有角度下的各汉明重量层概率多重集相等，则 $G\circ R$ 与 $H\circ R$ 也满足该性质。若原图具有全角度固定保重量振幅双射，则扩张图亦具有此类双射。
+\end{proposition}
+\begin{proof}
+记第 $j$ 个附件中根之外的输出为 $y_j$。局部边子集总具有偶重量边界，故其根比特必为 $r_j=\wt(y_j)\bmod2$。原图和 $n$ 个附件的边集构成全图边集的划分。若原图边界为 $x$，完整输出由根比特 $x_j\oplus r_j$ 和内部词 $y_j$ 构成。展开对易门乘积得到振幅分解 $A_G(x)\prod_j A_R(r_j,y_j)$，概率即相应概率的乘积。以 $(x,(y_j)_j)$ 参数化完整输出是双射。固定当前角度下一个保重量等概率匹配 $x\mapsto x'$。对每个 $x$ 选择一个将其比特映射到 $x'$ 的坐标置换 $\pi_x$，把 $y_j$ 送至第 $\pi_x(j)$ 个副本的相同内部词。这是双射，保持总输出重量与局部概率乘积。若原匹配与角度无关且匹配复振幅，则固定这些 $\pi_x$ 即保持扩张图的全部振幅。
+\end{proof}
+取 $R$ 为含 $k$ 个顶点的路径并以端点为根，即得到任意 $10k$（$k\ge1$）阶的连通非同构反例。同步删除叶顶点 $k-1$ 轮可恢复原图：每个原顶点至少有一个原邻居，在最后一轮前还有一个附件邻居，故不被删除。最大度至多为 6。同样从十一顶点树反例（由 \texttt{code/tree\_witness.py} 检查）出发，可构造任意 $11k$ 阶的树图反例，最大度至多为 5。取 $R$ 为 $k\ge3$ 的环，得到另一族 $10k$ 阶反例，最大度至多为 7；新增顶点的度为 2，原顶点的度至少为 3，因此取度至少为 3 的顶点诱导子图可恢复原图。命题~\ref{prop:graft} 与定理~\ref{thm:cycles} 是具体反例的数学推广，不属于本次 Lean 审计范围。
+\section{最小阶数的计算搜索}
+先前的精确整数搜索给出了本文的候选图对。在有理正切 $t=2$ 处，有限域 Walsh 变换将概率计算为具有可逆分母 $2^{2n}5^m$ 的剩余类；按重量层使用确定性哈希可能合并不同的多重集，但不会分离相同的多重集。因此这是全角度碰撞的必要筛选。归档日志显示，九顶点及以下没有模运算候选（九顶点为 274668 张非同构图）；十顶点的 12005168 张图经附加的必要低阶系数筛选后，仅一对候选通过。搜索归档包含生成、扫描、筛选程序、哈希及日志。本版未独立重跑全图生成与筛选，其完备性不属于 Lean 主定理。因此将十顶点最小性与该阶数上的唯一性作为归档穷举计算证据报告，不作为额外的形式化定理。本文不主张独立于顶点数的边数最小性。解析存在性证明和 Lean 证明均不依赖全图搜索。
+\section{复现与 AI 协助}
+配套仓库包含 LaTeX 源码、可复现矢量插图、精确整数与符号检查器、历史搜索归档、经审计的 Lean 源码、锁定工具链以及原始构建和公理日志。可在仓库根目录运行 \texttt{python code/certificate.py}、\texttt{python code/related\_invariants.py}，安装 SymPy 后运行 \texttt{python code/analytic\_identity.py}；安装 NetworkX 后可用 \texttt{python code/even\_cycle\_audit.py} 验证偶环判据和返回概率首项。在 \texttt{lean/} 目录运行 \texttt{lake exe cache get}、\texttt{lake build IQP} 与 \texttt{lake env lean Audit.lean}。归档构建使用本机依赖缓存，原始与增量审计日志随仓库提供。
+\paragraph{AI 协助声明。} OpenAI ChatGPT 和 Codex 协助了文献检索、候选构造、数学推导、形式化、验证程序、插图及论文整理。作者对研究成果的准确性与学术诚信负责。
+\begin{thebibliography}{9}\small
+\bibitem{BM} S. Beasley and A. Montanaro, \emph{Testing graph isomorphism using simple quantum circuits}, arXiv:2610.19962v1 (2026), especially Definition 2.4 and Conjecture 6.5. \href{https://arxiv.org/abs/2610.19962}{arXiv}.
+\bibitem{AM} D. Andr\'en and K. Markstr\"om, The bivariate Ising polynomial of a graph, \emph{Discrete Applied Mathematics} \textbf{157}, 2515--2524 (2009). \href{https://doi.org/10.1016/j.dam.2009.02.021}{DOI}.
+\bibitem{Vinci} W. Vinci, K. Markstr\"om, S. Boixo, A. Roy, F. M. Spedalieri, P. A. Warburton and S. Severini, Hearing the shape of the Ising model with a programmable superconducting-flux annealer, \emph{Scientific Reports} \textbf{4}, 5703 (2014). \href{https://arxiv.org/abs/1307.1114}{arXiv}.
+\bibitem{Izquierdo} Z. Gonzalez Izquierdo, R. Zhou, K. Markstr\"om and I. Hen, Discriminating nonisomorphic graphs with an experimental quantum annealer, \emph{Phys. Rev. A} \textbf{102}, 032622 (2020). \href{https://arxiv.org/abs/2005.01241}{arXiv}.
+\bibitem{Mann} R. L. Mann, Simulating quantum computations with Tutte polynomials, \emph{npj Quantum Information} \textbf{7}, 141 (2021). \href{https://doi.org/10.1038/s41534-021-00477-0}{DOI}.
+\bibitem{Markstrom} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, in \emph{Graph Polynomials}, CRC Press, pp. 123--138 (2017). \href{https://arxiv.org/abs/1401.6335}{arXiv}.
+\end{thebibliography}
+\end{document}

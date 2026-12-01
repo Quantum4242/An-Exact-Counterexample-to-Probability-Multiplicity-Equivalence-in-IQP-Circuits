@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite this manuscript and the corresponding repository version."
+title: "An exact counterexample to IQP circuit distinguishability"
+authors:
+  - family-names: Wang
+    given-names: Jiashu
+version: 0.2.0
+date-released: 2026-12-01
+repository-code: "https://github.com/Quantum4242/An-Exact-Counterexample-to-Probability-Multiplicity-Equivalence-in-IQP-Circuits"
+type: software
