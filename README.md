@@ -21,6 +21,18 @@ We give an explicit counterexample to Conjecture 6.5 of Beasley and Montanaro, [
 
 The two analytic proofs (the branch identity and the general extensions) are provided in the manuscript, independently of the Lean finite certificate. The classical co-Ising literature and IQP--Tutte correspondence are credited; no blanket novelty guarantee is claimed.
 
+## Supplementary result: tree-sector rigidity
+
+This supplement develops a parity-rigidity criterion for IQP probability-multiplicity signatures and applies it to tree circuits.
+
+- **Single-sector criterion:** a connected non-bipartite weight-two signature-discrepancy graph forces the pair-level parity-period space to consist only of global parity.
+- **11-vertex tree witness:** the single signature class `(Hamming weight 2, numerator z^3)` yields an 11-edge certificate for the global-parity conclusion.
+- **Finite tree census:** exact enumeration of all 5,447 unlabeled trees with 1–14 vertices finds 11 non-isomorphic collision pairs: one at 11 vertices, two at 12, one at 13, and seven at 14.
+
+The census is a finite computational result, not a classification theorem for arbitrary tree orders or arbitrary graphs. The included Lean file is a finite formalization candidate and has not yet been compiled or included in the main Lean axiom audit.
+
+See the [tree-sector rigidity supplement](supplementary/tree-sector-rigidity/README.md) for proofs, data, and reproduction instructions.
+
 ## Repository layout
 
 | Path | Purpose |
