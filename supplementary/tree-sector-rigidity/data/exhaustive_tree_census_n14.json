@@ -1,0 +1,1562 @@
+{
+  "all_collision_pairs_have_full_period_space_equal_to_global_parity": true,
+  "all_collision_pairs_have_weight_two_period_space_equal_to_global_parity": true,
+  "collision_pairs": [
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 10,
+        "full_period_space_decimal": [
+          0,
+          2047
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 17,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 10,
+          "discrepancy_support_size": 18,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 3
+          }
+        },
+        "weight_two_difference_rank": 10,
+        "weight_two_period_space_decimal": [
+          0,
+          2047
+        ]
+      },
+      "representative_indices": [
+        97,
+        117
+      ],
+      "signature_class_count": 32,
+      "signature_histogram_sha256": "80c2e6b452060fdc72517e279904c503975ef0fc7a144271be913d4d20dca703",
+      "vertices": 11
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 11,
+        "full_period_space_decimal": [
+          0,
+          4095
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 23,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 11,
+          "discrepancy_support_size": 16,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 2
+          }
+        },
+        "weight_two_difference_rank": 11,
+        "weight_two_period_space_decimal": [
+          0,
+          4095
+        ]
+      },
+      "representative_indices": [
+        246,
+        352
+      ],
+      "signature_class_count": 36,
+      "signature_histogram_sha256": "62b3eb1245f40388b4954b343932e2b202c576e0e8f72f22d1a48ada61b578fc",
+      "vertices": 12
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 11,
+        "full_period_space_decimal": [
+          0,
+          4095
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 19,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 11,
+          "discrepancy_support_size": 72,
+          "signature": {
+            "hamming_weight": 4,
+            "z_exponent": 2
+          }
+        },
+        "weight_two_difference_rank": 11,
+        "weight_two_period_space_decimal": [
+          0,
+          4095
+        ]
+      },
+      "representative_indices": [
+        289,
+        322
+      ],
+      "signature_class_count": 36,
+      "signature_histogram_sha256": "8b7807b77f5dd9f7ad37c7f54e595a9ee422065b61f24112a271fd9aad4b0009",
+      "vertices": 12
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 12,
+        "full_period_space_decimal": [
+          0,
+          8191
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 29,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 12,
+          "discrepancy_support_size": 24,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 4
+          }
+        },
+        "weight_two_difference_rank": 12,
+        "weight_two_period_space_decimal": [
+          0,
+          8191
+        ]
+      },
+      "representative_indices": [
+        405,
+        441
+      ],
+      "signature_class_count": 47,
+      "signature_histogram_sha256": "680e98b22ee231f279e294c31b5d09d8209ef471367a6d7020a000998800917d",
+      "vertices": 13
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 13,
+        "full_period_space_decimal": [
+          0,
+          16383
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 31,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 13,
+          "discrepancy_support_size": 78,
+          "signature": {
+            "hamming_weight": 4,
+            "z_exponent": 2
+          }
+        },
+        "weight_two_difference_rank": 13,
+        "weight_two_period_space_decimal": [
+          0,
+          16383
+        ]
+      },
+      "representative_indices": [
+        258,
+        296
+      ],
+      "signature_class_count": 54,
+      "signature_histogram_sha256": "5158a9474262e92d9a48dab9a1cab6f8376d8cdca4f17d016b0bb72d525f40a9",
+      "vertices": 14
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 13,
+        "full_period_space_decimal": [
+          0,
+          16383
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 32,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 13,
+          "discrepancy_support_size": 24,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 3
+          }
+        },
+        "weight_two_difference_rank": 13,
+        "weight_two_period_space_decimal": [
+          0,
+          16383
+        ]
+      },
+      "representative_indices": [
+        712,
+        888
+      ],
+      "signature_class_count": 52,
+      "signature_histogram_sha256": "b56081ae8a5c259715512a91523eebd780a14af6ce9612af018c16a32fe052a0",
+      "vertices": 14
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 13,
+        "full_period_space_decimal": [
+          0,
+          16383
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 30,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 13,
+          "discrepancy_support_size": 22,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 2
+          }
+        },
+        "weight_two_difference_rank": 13,
+        "weight_two_period_space_decimal": [
+          0,
+          16383
+        ]
+      },
+      "representative_indices": [
+        934,
+        1490
+      ],
+      "signature_class_count": 50,
+      "signature_histogram_sha256": "f89f85de8265490bcdfbde227ae852932ed5c683733b483b62343c8842c9b92f",
+      "vertices": 14
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 13,
+        "full_period_space_decimal": [
+          0,
+          16383
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 36,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 13,
+          "discrepancy_support_size": 20,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 3
+          }
+        },
+        "weight_two_difference_rank": 13,
+        "weight_two_period_space_decimal": [
+          0,
+          16383
+        ]
+      },
+      "representative_indices": [
+        986,
+        1320
+      ],
+      "signature_class_count": 54,
+      "signature_histogram_sha256": "0d8bf63911c3fab5188b308425655caeeb6f985671f39435a08b9b5df8bfbea7",
+      "vertices": 14
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 13,
+        "full_period_space_decimal": [
+          0,
+          16383
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 36,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 13,
+          "discrepancy_support_size": 26,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 4
+          }
+        },
+        "weight_two_difference_rank": 13,
+        "weight_two_period_space_decimal": [
+          0,
+          16383
+        ]
+      },
+      "representative_indices": [
+        1194,
+        1507
+      ],
+      "signature_class_count": 51,
+      "signature_histogram_sha256": "af95f767270ca0f1bf80cbe4437b0621ebb78ff2a08dcff1572fd97224a86220",
+      "vertices": 14
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 13,
+        "full_period_space_decimal": [
+          0,
+          16383
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 32,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 13,
+          "discrepancy_support_size": 52,
+          "signature": {
+            "hamming_weight": 4,
+            "z_exponent": 2
+          }
+        },
+        "weight_two_difference_rank": 13,
+        "weight_two_period_space_decimal": [
+          0,
+          16383
+        ]
+      },
+      "representative_indices": [
+        1644,
+        1725
+      ],
+      "signature_class_count": 52,
+      "signature_histogram_sha256": "c3c822596c7a023dd3ea4b5e876dd82b0a05cc6abcd107feb8e74c277673f3dc",
+      "vertices": 14
+    },
+    {
+      "edges_G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "edges_H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "pair_periods": {
+        "full_difference_rank": 13,
+        "full_period_space_decimal": [
+          0,
+          16383
+        ],
+        "number_of_single_signature_classes_with_rank_n_minus_1": 28,
+        "smallest_single_class_forcing_global_parity": {
+          "difference_rank": 13,
+          "discrepancy_support_size": 30,
+          "signature": {
+            "hamming_weight": 2,
+            "z_exponent": 3
+          }
+        },
+        "weight_two_difference_rank": 13,
+        "weight_two_period_space_decimal": [
+          0,
+          16383
+        ]
+      },
+      "representative_indices": [
+        2202,
+        2314
+      ],
+      "signature_class_count": 45,
+      "signature_histogram_sha256": "6cd8bf50514e61b9e9ce55bebbf10fde623c5c79795b3a3520975db2650b7a84",
+      "vertices": 14
+    }
+  ],
+  "collision_pairs_by_order": {
+    "11": 1,
+    "12": 2,
+    "13": 1,
+    "14": 7
+  },
+  "maximum_order": 14,
+  "minimal_single_class_hamming_weight_counts": {
+    "2": 8,
+    "4": 3
+  },
+  "networkx_version": "3.6.1",
+  "per_order": {
+    "1": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 1,
+      "nonisomorphic_tree_count": 1
+    },
+    "10": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 106,
+      "nonisomorphic_tree_count": 106
+    },
+    "11": {
+      "collision_groups": 1,
+      "collision_pairs": 1,
+      "distinct_probability_multiplicity_signatures": 234,
+      "nonisomorphic_tree_count": 235
+    },
+    "12": {
+      "collision_groups": 2,
+      "collision_pairs": 2,
+      "distinct_probability_multiplicity_signatures": 549,
+      "nonisomorphic_tree_count": 551
+    },
+    "13": {
+      "collision_groups": 1,
+      "collision_pairs": 1,
+      "distinct_probability_multiplicity_signatures": 1300,
+      "nonisomorphic_tree_count": 1301
+    },
+    "14": {
+      "collision_groups": 7,
+      "collision_pairs": 7,
+      "distinct_probability_multiplicity_signatures": 3152,
+      "nonisomorphic_tree_count": 3159
+    },
+    "2": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 1,
+      "nonisomorphic_tree_count": 1
+    },
+    "3": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 1,
+      "nonisomorphic_tree_count": 1
+    },
+    "4": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 2,
+      "nonisomorphic_tree_count": 2
+    },
+    "5": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 3,
+      "nonisomorphic_tree_count": 3
+    },
+    "6": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 6,
+      "nonisomorphic_tree_count": 6
+    },
+    "7": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 11,
+      "nonisomorphic_tree_count": 11
+    },
+    "8": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 23,
+      "nonisomorphic_tree_count": 23
+    },
+    "9": {
+      "collision_groups": 0,
+      "collision_pairs": 0,
+      "distinct_probability_multiplicity_signatures": 47,
+      "nonisomorphic_tree_count": 47
+    }
+  },
+  "single_signature_class_forces_global_parity_in_all_11_pairs": true,
+  "status": "PASS: exhaustive enumeration of unlabelled trees; exact integer signatures and GF(2) ranks",
+  "total_nonisomorphic_collision_pairs": 11,
+  "total_nonisomorphic_trees_enumerated": 5447
+}
