@@ -1,4 +1,3 @@
-
 name: Verify IQP
 
 on:
@@ -34,6 +33,14 @@ jobs:
           python code/related_invariants.py
           python code/tree_witness.py
           python code/even_cycle_audit.py
+
+      - name: Install tree supplement dependency
+        run: python -m pip install -r supplementary/tree-sector-rigidity/requirements.txt
+
+      - name: Verify tree-sector supplement
+        run: |
+          python supplementary/tree-sector-rigidity/code/verify_tree_sector.py
+          python supplementary/tree-sector-rigidity/code/exhaustive_tree_census.py
 
       - name: Rebuild research figures
         run: python figures/plot_figures.py
